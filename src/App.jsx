@@ -5,6 +5,7 @@ import { FactoryProvider, useFactory } from './context/FactoryContext';
 import Overview from './pages/Overview';
 import Workforce from './pages/Workforce';
 import Machines from './pages/Machines';
+import Production from './pages/Production';
 
 function AppShell() {
   const [activeTab, setActiveTab] = useState('overview');
@@ -20,12 +21,7 @@ function AppShell() {
       case 'machines':
         return <Machines />;
       case 'production':
-        return (
-          <PlaceholderModule
-            title="Production Management (Phase 6)"
-            description="Ready for batch order tracking, target vs. completed progress bars, and output logging."
-          />
-        );
+        return <Production />;
       case 'maintenance':
         return (
           <PlaceholderModule
