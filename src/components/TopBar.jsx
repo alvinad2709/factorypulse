@@ -1,0 +1,106 @@
+import { Activity, RotateCcw, Bell, UserCheck } from 'lucide-react';
+
+const PAGE_TITLES = {
+  overview: {
+    title: 'Operations Dashboard',
+    subtitle: 'Live floor status, OEE metrics, and active alerts',
+  },
+  workforce: {
+    title: 'Workforce Management',
+    subtitle: 'Shift schedules, certifications, and machine assignments',
+  },
+  machines: {
+    title: 'Machine Monitoring',
+    subtitle: 'Real-time utilization, thermal telemetry, and fault controls',
+  },
+  production: {
+    title: 'Production Management',
+    subtitle: 'Active batch orders, line targets, and output tracking',
+  },
+  maintenance: {
+    title: 'Maintenance & Safety',
+    subtitle: 'Preventive service schedules and floor safety incident log',
+  },
+  settings: {
+    title: 'Plant Configuration',
+    subtitle: 'Simulation parameters and local storage controls',
+  },
+};
+
+export default function TopBar({
+  activeTab,
+  isSimulating,
+  onToggleSimulate,
+  onResetDemo,
+  alertCount = 0,
+  onOpenAlerts,
+}) {
+  const current = PAGE_TITLES[activeTab] || PAGE_TITLES.overview;
+
+  return (
+    <header className="h-16 bg-[#14171d] border-b border-[#1f242d] px-6 flex items-center justify-between gap-4 sticky top-0 z-10">
+      {/* Left Page Heading */}
+      <div>
+        <h1 className="text-lg font-semibold text-[#f3f4f6] leading-tight">
+          {current.title}
+        </h1>
+        <p className="text-xs text-[#9ca3af] hidden sm:block">
+          {current.subtitle}
+        </p>
+      </div>
+
+      {/* Right Action Controls */}
+      <div className="flex items-center gap-3">
+        <button
+          onClick={onToggleSimulate}
+          className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+            isSimulating
+              ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
+              : 'bg-[#1a1e26] text-[#f3f4f6] border-[#1f242d] hover:border-[#f97316]/50'
+          }`}
+        >
+          <Activity
+            className={`w-3.5 h-3.5 ${
+              isSimulating ? 'text-emerald-400 animate-pulse' : 'text-[#f97316]'
+            }`}
+          />
+          <span>{isSimulating ? 'Live Pulse: ON' : 'Simulate Live Pulse'}</span>
+        </button>
+
+        <button
+          onClick={onResetDemo}
+          title="Reset simulated data to defaults"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#1a1e26] text-[#9ca3af] hover:text-[#f3f4f6] border border-[#1f242d] transition-colors"
+        >
+          <RotateCcw className="w-3.5 h-3.5" />
+          <span className="hidden md:inline">Reset Demo</span>
+        </button>
+
+        <button
+          onClick={onOpenAlerts}
+          title="View active alerts"
+          className="relative p-2 rounded-lg bg-[#1a1e26] text-[#9ca3af] hover:text-[#f3f4f6] border border-[#1f242d] transition-colors"
+        >
+          <Bell className="w-4 h-4" />
+          {alertCount > 0 && (
+            <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#f97316] text-white text-[10px] font-bold flex items-center justify-center">
+              {alertCount}
+            </span>
+          )}
+        </button>
+
+        <div className="h-6 w-px bg-[#1f242d] hidden sm:block" />
+
+        <div className="hidden sm:flex items-center gap-2.5 pl-1">
+          <div className="w-8 h-8 rounded-full bg-[#1a1e26] border border-[#1f242d] flex items-center justify-center text-[#f97316]">
+            <UserCheck className="w-4 h-4" />
+          </div>
+          <div className="leading-tight">
+            <p className="text-xs font-medium text-[#f3f4f6]">Plant Ops</p>
+            <p className="text-[11px] text-[#9ca3af]">Shift Lead</p>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}

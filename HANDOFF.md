@@ -76,7 +76,7 @@ All pages must read from and mutate state exclusively through `useFactory()` so 
 ---
 
 ## 6. Build Progress & Remaining Modules
-- [ ] **Phase 1: Project Setup & App Shell** (`Sidebar`, `TopBar`, Tailwind v4 config, dark industrial theme)
+- [x] **Phase 1: Project Setup & App Shell** (`Sidebar`, `TopBar`, Tailwind v4 config, dark industrial theme)
 - [ ] **Phase 2: Centralized State & Seed Data** (`FactoryContext.jsx` + `mockFactoryData.js` + Live Pulse toggle)
 - [ ] **Phase 3: Module 1 — Operations Dashboard (`Overview.jsx`)** (4 KPI cards, 6 live floor-question tiles, Recharts production & fleet status charts, live alert feed)
 - [ ] **Phase 4: Module 2 — Workforce Management (`Workforce.jsx`)** (Shift/status filters, skill badges, qualified machine assignment dropdown, Add Operator modal)
