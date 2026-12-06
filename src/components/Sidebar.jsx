@@ -20,14 +20,24 @@ const NAV_ITEMS = [
   { id: 'settings', label: 'Settings', icon: Settings },
 ];
 
-export default function Sidebar({ activeTab, setActiveTab }) {
+export default function Sidebar({
+  activeTab,
+  setActiveTab,
+  isMobileOpen = false,
+  onCloseMobile,
+}) {
   const [collapsed, setCollapsed] = useState(false);
 
-  return (
+  const handleSelectTab = (tabId) => {
+    setActiveTab(tabId);
+    if (onCloseMobile) onCloseMobile();
+  };
+
+  const sidebarContent = (isMobileDrawer = false) => (
     <aside
       className={`${
-        collapsed ? 'w-20' : 'w-64'
-      } bg-[#14171d] border-r border-[#1f242d] flex flex-col justify-between transition-all duration-200 shrink-0 min-h-screen`}
+        !isMobileDrawer && collapsed ? 'w-20' : 'w-64'
+      } bg-[#14171d] border-r border-[#1f242d] flex flex-col justify-between transition-all duration-200 shrink-0 min-h-screen h-full`}
     >
       {/* Top Brand + Nav */}
       <div>
@@ -36,7 +46,7 @@ export default function Sidebar({ activeTab, setActiveTab }) {
             <div className="w-9 h-9 rounded-lg bg-[#f97316] flex items-center justify-center shrink-0">
               <Factory className="w-5 h-5 text-white" />
             </div>
-            {!collapsed && (
+            {(isMobileDrawer || !collapsed) && (
               <div className="leading-tight">
                 <span className="font-bold text-base tracking-tight text-[#f3f4f6] block">
                   Factory<span className="text-[#f97316]">Pulse</span>
@@ -48,17 +58,19 @@ export default function Sidebar({ activeTab, setActiveTab }) {
             )}
           </div>
 
-          <button
-            onClick={() => setCollapsed(!collapsed)}
-            title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            className="p-1.5 rounded-lg text-[#9ca3af] hover:text-[#f3f4f6] hover:bg-[#1a1e26] transition-colors"
-          >
-            {collapsed ? (
-              <ChevronRight className="w-4 h-4" />
-            ) : (
-              <ChevronLeft className="w-4 h-4" />
-            )}
-          </button>
+          {!isMobileDrawer && (
+            <button
+              onClick={() => setCollapsed(!collapsed)}
+              title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              className="p-1.5 rounded-lg text-[#9ca3af] hover:text-[#f3f4f6] hover:bg-[#1a1e26] transition-colors"
+            >
+              {collapsed ? (
+                <ChevronRight className="w-4 h-4" />
+              ) : (
+                <ChevronLeft className="w-4 h-4" />
+              )}
+            </button>
+          )}
         </div>
 
         <nav className="p-3 space-y-1.5">
@@ -69,8 +81,8 @@ export default function Sidebar({ activeTab, setActiveTab }) {
             return (
               <button
                 key={item.id}
-                onClick={() => setActiveTab(item.id)}
-                title={collapsed ? item.label : undefined}
+                onClick={() => handleSelectTab(item.id)}
+                title={!isMobileDrawer && collapsed ? item.label : undefined}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                   isActive
                     ? 'bg-[#f97316]/15 text-[#f97316] border border-[#f97316]/30'
@@ -78,7 +90,9 @@ export default function Sidebar({ activeTab, setActiveTab }) {
                 }`}
               >
                 <Icon className="w-5 h-5 shrink-0" />
-                {!collapsed && <span className="truncate">{item.label}</span>}
+                {(isMobileDrawer || !collapsed) && (
+                  <span className="truncate">{item.label}</span>
+                )}
               </button>
             );
           })}
@@ -89,7 +103,7 @@ export default function Sidebar({ activeTab, setActiveTab }) {
       <div className="p-3 border-t border-[#1f242d]">
         <div className="bg-[#0b0d10] border border-[#1f242d] rounded-lg p-3 flex items-center gap-3">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-          {!collapsed && (
+          {(isMobileDrawer || !collapsed) && (
             <div className="overflow-hidden">
               <p className="text-xs font-medium text-[#f3f4f6] truncate">
                 Floor Telemetry Ready
@@ -102,5 +116,21 @@ export default function Sidebar({ activeTab, setActiveTab }) {
         </div>
       </div>
     </aside>
+  );
+
+  return (
+    <>
+      <div className="hidden lg:flex shrink-0">{sidebarContent(false)}</div>
+
+      {isMobileOpen && (
+        <div className="fixed inset-0 z-40 flex lg:hidden">
+          <div
+            className="fixed inset-0 bg-black/65"
+            onClick={onCloseMobile}
+          />
+          <div className="relative z-10 h-full">{sidebarContent(true)}</div>
+        </div>
+      )}
+    </>
   );
 }

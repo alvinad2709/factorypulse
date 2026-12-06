@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import {
   Activity,
   Cpu,
@@ -31,13 +32,15 @@ const STATUS_BADGE_STYLES = {
   Operating: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
   Active: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
   Completed: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
-  Low: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+  Low: 'bg-zinc-500/15 text-zinc-400 border-zinc-500/30',
   Idle: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
   'On Break': 'text-amber-400 bg-amber-500/10 border-amber-500/20',
-  Medium: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
+  Medium: 'bg-amber-500/15 text-amber-300 border-amber-500/30 font-medium',
+  High: 'bg-orange-500/15 text-orange-400 border-orange-500/40 font-semibold',
   Fault: 'text-rose-400 bg-rose-500/10 border-rose-500/20',
   Delayed: 'text-rose-400 bg-rose-500/10 border-rose-500/20',
-  Critical: 'text-rose-400 bg-rose-500/10 border-rose-500/20',
+  Critical:
+    'bg-red-600/30 text-red-200 border-red-500 font-bold uppercase tracking-wider shadow-[0_0_12px_rgba(239,68,68,0.35)]',
 };
 
 const FLEET_COLORS = {
@@ -61,12 +64,106 @@ function StatusBadge({ label }) {
     <span
       className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium border ${classes}`}
     >
+      {label === 'Critical' && (
+        <span className="inline-block w-2 h-2 rounded-full bg-red-500 animate-pulse mr-1.5" />
+      )}
       {label}
     </span>
   );
 }
 
+function scrollTrack(ref, direction) {
+  const el = ref.current;
+  if (!el) return;
+  const step = el.clientWidth + 12;
+  if (direction === 1 && el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) {
+    el.scrollTo({ left: 0, behavior: 'smooth' });
+  } else if (direction === -1 && el.scrollLeft <= 4) {
+    el.scrollTo({ left: el.scrollWidth, behavior: 'smooth' });
+  } else {
+    el.scrollBy({ left: direction * step, behavior: 'smooth' });
+  }
+}
+
+function StatusCarouselTile({ icon: Icon, iconClassName, label, headerRight, items, emptyText }) {
+  const trackRef = useRef(null);
+
+  return (
+    <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4 flex flex-col justify-between min-w-0 h-full">
+      <div className="flex items-center justify-between gap-2 mb-3 min-w-0">
+        <div className="flex items-center gap-3 min-w-0">
+          <div
+            className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${iconClassName}`}
+          >
+            <Icon className="w-4 h-4" />
+          </div>
+          <span className="text-xs font-medium text-[#9ca3af] truncate">{label}</span>
+        </div>
+        <div className="shrink-0">{headerRight}</div>
+      </div>
+
+      <div className="flex items-center gap-2.5 min-w-0 w-full">
+        {items.length > 1 && (
+          <div className="w-9 shrink-0 flex items-center justify-center">
+            <button
+              type="button"
+              aria-label="Previous item"
+              onClick={() => scrollTrack(trackRef, -1)}
+              className="w-7 h-7 rounded-md bg-[#0b0d10]/80 hover:bg-[#1f242d] border border-[#1f242d] text-[#9ca3af] hover:text-[#f97316] flex items-center justify-center transition-colors"
+            >
+              <svg viewBox="0 0 10 10" className="w-2.5 h-2.5 fill-current">
+                <polygon points="7,1 2,5 7,9" />
+              </svg>
+            </button>
+          </div>
+        )}
+
+        <div
+          ref={trackRef}
+          className="flex-1 min-w-0 flex overflow-x-auto snap-x snap-mandatory gap-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {items.length === 0 ? (
+            <p className="text-xs text-[#9ca3af]">{emptyText}</p>
+          ) : (
+            items.map((item) => (
+              <div
+                key={item.key}
+                className="w-full min-w-full max-w-full shrink-0 snap-start overflow-hidden"
+              >
+                <div className="flex items-center justify-between gap-2 min-w-0">
+                  <p
+                    title={item.title}
+                    className="text-sm font-bold text-white truncate min-w-0 flex-1"
+                  >
+                    {item.title}
+                  </p>
+                  <div className="shrink-0">{item.badge}</div>
+                </div>
+                <p className="text-xs text-[#9ca3af] truncate mt-1">{item.subtitle}</p>
+              </div>
+            ))
+          )}
+        </div>
+
+        {items.length > 1 && (
+          <button
+            type="button"
+            aria-label="Next item"
+            onClick={() => scrollTrack(trackRef, 1)}
+            className="shrink-0 w-7 h-7 rounded-md bg-[#0b0d10]/80 hover:bg-[#1f242d] border border-[#1f242d] text-[#9ca3af] hover:text-[#f97316] flex items-center justify-center transition-colors"
+          >
+            <svg viewBox="0 0 10 10" className="w-2.5 h-2.5 fill-current">
+              <polygon points="3,1 8,5 3,9" />
+            </svg>
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function Overview() {
+
   const {
     workers,
     machines,
@@ -94,23 +191,34 @@ export default function Overview() {
   const unassignedActiveWorkers = activeWorkers.filter((w) => w.assignedMachineId === null);
 
   // Row 2 Live Floor-Question Tiles
-  const bottleneckMachine = machines.length
-    ? [...machines].sort((a, b) => {
-        if (a.status === 'Fault' && b.status !== 'Fault') return -1;
-        if (b.status === 'Fault' && a.status !== 'Fault') return 1;
-        return b.downtimeMinutes - a.downtimeMinutes;
-      })[0]
-    : null;
+  const bottleneckMachines = [...machines]
+    .filter((m) => m.status === 'Fault' || m.downtimeMinutes > 0)
+    .sort((a, b) => {
+      if (a.status === 'Fault' && b.status !== 'Fault') return -1;
+      if (b.status === 'Fault' && a.status !== 'Fault') return 1;
+      return b.downtimeMinutes - a.downtimeMinutes;
+    });
 
-  const peakThermalMachine = machines.length
-    ? [...machines].sort((a, b) => b.temperature - a.temperature)[0]
-    : null;
+  const thermalMachines = [...machines].sort((a, b) => b.temperature - a.temperature);
+  const hottestMachine = thermalMachines[0] || null;
 
-  const nextMaintenance = maintenanceTasks.find((t) => !t.completed) || null;
-  const unresolvedIncidents = safetyIncidents.filter((s) => !s.resolved);
+  const isTaskCompleted = (t) => Boolean(t.completed) || t.status === 'Completed';
+  const priorityRank = { Critical: 0, High: 1, Medium: 2, Low: 3 };
+  const pendingMaintenance = maintenanceTasks
+    .filter((t) => !isTaskCompleted(t))
+    .sort((a, b) => (priorityRank[a.priority] ?? 4) - (priorityRank[b.priority] ?? 4));
 
-  const inProgressOrdersCount = productionOrders.filter((o) => o.status === 'In Progress').length;
-  const delayedOrdersCount = productionOrders.filter((o) => o.status === 'Delayed').length;
+  const unresolvedIncidents = safetyIncidents
+    .filter((s) => !s.resolved)
+    .sort((a, b) => (priorityRank[a.severity] ?? 4) - (priorityRank[b.severity] ?? 4));
+
+  const activeProductionOrders = productionOrders
+    .filter((o) => o.status === 'In Progress' || o.status === 'Delayed')
+    .sort((a, b) => {
+      if (a.status === 'Delayed' && b.status !== 'Delayed') return -1;
+      if (b.status === 'Delayed' && a.status !== 'Delayed') return 1;
+      return 0;
+    });
 
   // Row 3 Charts Data
   const productionChartData = productionOrders.map((order) => ({
@@ -216,143 +324,148 @@ export default function Overview() {
       </div>
 
       {/* Row 2 — 6 Live Floor-Question Status Tiles (3x2 grid) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-        <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4 flex items-start gap-3.5">
-          <div className="p-2.5 rounded-lg bg-rose-500/10 text-rose-400 shrink-0">
-            <AlertTriangle className="w-5 h-5" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-[#9ca3af]">Primary Bottleneck</span>
-              {bottleneckMachine && <StatusBadge label={bottleneckMachine.status} />}
-            </div>
-            <p className="text-sm font-semibold text-[#f3f4f6] mt-1 truncate">
-              {bottleneckMachine
-                ? `${bottleneckMachine.id} — ${bottleneckMachine.name}`
-                : 'No machines'}
-            </p>
-            <p className="text-xs text-[#9ca3af] mt-0.5">
-              {bottleneckMachine
-                ? `${bottleneckMachine.downtimeMinutes} min downtime • ${bottleneckMachine.line}`
-                : 'N/A'}
-            </p>
-          </div>
-        </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch">
+        <StatusCarouselTile
+          icon={AlertTriangle}
+          iconClassName="bg-rose-500/10 text-rose-400"
+          label="Primary Bottleneck"
+          headerRight={
+            <span className="text-xs font-semibold text-[#f3f4f6]">
+              {bottleneckMachines.length}
+            </span>
+          }
+          emptyText="No active bottlenecks"
+          items={bottleneckMachines.map((m) => ({
+            key: m.id,
+            title: `${m.id} — ${m.name}`,
+            badge: <StatusBadge label={m.status === 'Fault' ? 'Critical' : m.status} />,
+            subtitle: `${m.downtimeMinutes} min downtime • ${m.line}`,
+          }))}
+        />
 
-        <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4 flex items-start gap-3.5">
-          <div className="p-2.5 rounded-lg bg-[#f97316]/10 text-[#f97316] shrink-0">
-            <Flame className="w-5 h-5" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-[#9ca3af]">Peak Thermal Load</span>
-              {peakThermalMachine && (
-                <span
-                  className={`text-xs font-semibold ${
-                    peakThermalMachine.temperature > 82 ? 'text-rose-400' : 'text-amber-400'
-                  }`}
-                >
-                  {peakThermalMachine.temperature}°C
-                </span>
-              )}
-            </div>
-            <p className="text-sm font-semibold text-[#f3f4f6] mt-1 truncate">
-              {peakThermalMachine
-                ? `${peakThermalMachine.id} — ${peakThermalMachine.name}`
-                : 'No telemetry'}
-            </p>
-            <p className="text-xs text-[#9ca3af] mt-0.5">
-              {peakThermalMachine
-                ? `Threshold 82°C • ${peakThermalMachine.line}`
-                : 'N/A'}
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4 flex items-start gap-3.5">
-          <div className="p-2.5 rounded-lg bg-amber-500/10 text-amber-400 shrink-0">
-            <Wrench className="w-5 h-5" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-[#9ca3af]">Next Maintenance Due</span>
-              {nextMaintenance && <StatusBadge label={nextMaintenance.priority} />}
-            </div>
-            <p className="text-sm font-semibold text-[#f3f4f6] mt-1 truncate">
-              {nextMaintenance ? nextMaintenance.title : 'All tasks completed'}
-            </p>
-            <p className="text-xs text-[#9ca3af] mt-0.5">
-              {nextMaintenance
-                ? `${nextMaintenance.machineId} • Due ${nextMaintenance.dueDate}`
-                : 'Fleet maintenance up to date'}
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4 flex items-start gap-3.5">
-          <div className="p-2.5 rounded-lg bg-rose-500/10 text-rose-400 shrink-0">
-            <ShieldAlert className="w-5 h-5" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-[#9ca3af]">Open Safety Incidents</span>
-              <StatusBadge
-                label={unresolvedIncidents.length > 0 ? 'Critical' : 'Low'}
-              />
-            </div>
-            <p className="text-sm font-semibold text-[#f3f4f6] mt-1">
-              {unresolvedIncidents.length} Unresolved Incident
-              {unresolvedIncidents.length === 1 ? '' : 's'}
-            </p>
-            <p className="text-xs text-[#9ca3af] mt-0.5 truncate">
-              {unresolvedIncidents[0]
-                ? `${unresolvedIncidents[0].location}: ${unresolvedIncidents[0].description}`
-                : 'No active safety hazards reported'}
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4 flex items-start gap-3.5">
-          <div className="p-2.5 rounded-lg bg-[#f97316]/10 text-[#f97316] shrink-0">
-            <ClipboardList className="w-5 h-5" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-[#9ca3af]">Active Production Orders</span>
-              {delayedOrdersCount > 0 && <StatusBadge label={`${delayedOrdersCount} Delayed`} />}
-            </div>
-            <p className="text-sm font-semibold text-[#f3f4f6] mt-1">
-              {inProgressOrdersCount + delayedOrdersCount} Active Batches
-            </p>
-            <p className="text-xs text-[#9ca3af] mt-0.5">
-              {inProgressOrdersCount} In Progress • {delayedOrdersCount} Delayed
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4 flex items-start gap-3.5">
-          <div className="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-400 shrink-0">
-            <UserCheck className="w-5 h-5" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-[#9ca3af]">
-                Unassigned Active Operators
+        <StatusCarouselTile
+          icon={Flame}
+          iconClassName="bg-[#f97316]/10 text-[#f97316]"
+          label="Peak Thermal Load"
+          headerRight={
+            <span
+              className={`text-xs font-semibold ${
+                (hottestMachine?.temperature ?? 0) >= 80
+                  ? 'text-rose-400'
+                  : (hottestMachine?.temperature ?? 0) >= 72
+                    ? 'text-amber-400'
+                    : 'text-emerald-400'
+              }`}
+            >
+              {hottestMachine?.temperature ?? 0}°C
+            </span>
+          }
+          emptyText="No thermal telemetry"
+          items={thermalMachines.map((m) => ({
+            key: m.id,
+            title: `${m.id} — ${m.name}`,
+            badge: (
+              <span
+                className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold border ${
+                  m.temperature >= 80
+                    ? 'text-rose-400 bg-rose-500/10 border-rose-500/20'
+                    : m.temperature >= 72
+                      ? 'text-amber-400 bg-amber-500/10 border-amber-500/20'
+                      : 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20'
+                }`}
+              >
+                {m.temperature}°C
               </span>
-              <span className="text-xs font-semibold text-[#f3f4f6]">
-                {unassignedActiveWorkers.length}
+            ),
+            subtitle: `Threshold 82°C • ${m.line}`,
+          }))}
+        />
+
+        <StatusCarouselTile
+          icon={Wrench}
+          iconClassName="bg-amber-500/10 text-amber-400"
+          label="Next Maintenance Due"
+          headerRight={
+            <span className="text-xs font-semibold text-[#f3f4f6]">
+              {pendingMaintenance.length}
+            </span>
+          }
+          emptyText="All maintenance tasks completed"
+          items={pendingMaintenance.map((t) => ({
+            key: t.id,
+            title: t.title,
+            badge: <StatusBadge label={t.priority} />,
+            subtitle: `${t.machineId} • Due ${t.dueDate || t.dueWindow || 'Today'}`,
+          }))}
+        />
+
+        <StatusCarouselTile
+          icon={ShieldAlert}
+          iconClassName="bg-rose-500/10 text-rose-400"
+          label="Open Safety Incidents"
+          headerRight={
+            <span
+              className={`text-xs font-semibold ${
+                unresolvedIncidents.length > 0 ? 'text-rose-400' : 'text-[#f3f4f6]'
+              }`}
+            >
+              {unresolvedIncidents.length}
+            </span>
+          }
+          emptyText="Zero open safety incidents"
+          items={unresolvedIncidents.map((s) => ({
+            key: s.id,
+            title: s.location,
+            badge: <StatusBadge label={s.severity} />,
+            subtitle: `${s.description} • ${s.machineId || s.timestamp}`,
+          }))}
+        />
+
+        <StatusCarouselTile
+          icon={ClipboardList}
+          iconClassName="bg-[#f97316]/10 text-[#f97316]"
+          label="Active Production Orders"
+          headerRight={
+            <span className="text-xs font-semibold text-[#f3f4f6]">
+              {activeProductionOrders.length}
+            </span>
+          }
+          emptyText="No active production orders"
+          items={activeProductionOrders.map((o) => {
+            const pct =
+              o.targetUnits > 0
+                ? Math.min(100, Math.round((o.completedUnits / o.targetUnits) * 100))
+                : 0;
+            return {
+              key: o.id,
+              title: `${o.id} — ${o.productName}`,
+              badge: <StatusBadge label={o.status} />,
+              subtitle: `${o.completedUnits}/${o.targetUnits} units (${pct}%) • ${o.line}`,
+            };
+          })}
+        />
+
+        <StatusCarouselTile
+          icon={UserCheck}
+          iconClassName="bg-emerald-500/10 text-emerald-400"
+          label="Unassigned Active Operators"
+          headerRight={
+            <span className="text-xs font-semibold text-[#f3f4f6]">
+              {unassignedActiveWorkers.length}
+            </span>
+          }
+          emptyText="All active operators assigned"
+          items={unassignedActiveWorkers.map((w) => ({
+            key: w.id,
+            title: `${w.name} (${w.id})`,
+            badge: (
+              <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-[#1a1e26] text-[#f3f4f6] border border-[#1f242d]">
+                {w.skillLevel} • {w.shift}
               </span>
-            </div>
-            <p className="text-sm font-semibold text-[#f3f4f6] mt-1 truncate">
-              {unassignedActiveWorkers.length > 0
-                ? unassignedActiveWorkers.map((w) => w.name).join(', ')
-                : 'All active operators assigned'}
-            </p>
-            <p className="text-xs text-[#9ca3af] mt-0.5">
-              Available for immediate machine dispatch
-            </p>
-          </div>
-        </div>
+            ),
+            subtitle: `${w.role} • ${(w.certifications || []).join(', ') || 'Floor Float'}`,
+          }))}
+        />
       </div>
 
       {/* Row 3 — 2 Recharts Analytics Panels */}

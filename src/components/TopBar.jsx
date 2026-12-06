@@ -1,4 +1,4 @@
-import { Activity, RotateCcw, Bell, UserCheck } from 'lucide-react';
+import { Activity, RotateCcw, Bell, UserCheck, Menu, X } from 'lucide-react';
 
 const PAGE_TITLES = {
   overview: {
@@ -34,19 +34,31 @@ export default function TopBar({
   onResetDemo,
   alertCount = 0,
   onOpenAlerts,
+  isMobileMenuOpen = false,
+  onToggleMobileMenu,
 }) {
   const current = PAGE_TITLES[activeTab] || PAGE_TITLES.overview;
 
   return (
-    <header className="h-16 bg-[#14171d] border-b border-[#1f242d] px-6 flex items-center justify-between gap-4 sticky top-0 z-10">
-      {/* Left Page Heading */}
-      <div>
-        <h1 className="text-lg font-semibold text-[#f3f4f6] leading-tight">
-          {current.title}
-        </h1>
-        <p className="text-xs text-[#9ca3af] hidden sm:block">
-          {current.subtitle}
-        </p>
+    <header className="h-16 bg-[#14171d] border-b border-[#1f242d] px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-10">
+      {/* Left Page Heading + Mobile Menu Toggle */}
+      <div className="flex items-center gap-3 min-w-0">
+        <button
+          type="button"
+          onClick={onToggleMobileMenu}
+          aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          className="lg:hidden p-2 rounded-lg bg-[#1a1e26] text-[#9ca3af] hover:text-[#f3f4f6] border border-[#1f242d] transition-colors shrink-0"
+        >
+          {isMobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+        </button>
+        <div className="min-w-0">
+          <h1 className="text-base sm:text-lg font-semibold text-[#f3f4f6] leading-tight truncate">
+            {current.title}
+          </h1>
+          <p className="text-xs text-[#9ca3af] hidden sm:block truncate">
+            {current.subtitle}
+          </p>
+        </div>
       </div>
 
       {/* Right Action Controls */}

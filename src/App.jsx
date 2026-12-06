@@ -6,9 +6,11 @@ import Overview from './pages/Overview';
 import Workforce from './pages/Workforce';
 import Machines from './pages/Machines';
 import Production from './pages/Production';
+import MaintenanceSafety from './pages/MaintenanceSafety';
 
 function AppShell() {
   const [activeTab, setActiveTab] = useState('overview');
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { isSimulating, setIsSimulating, resetDemoData, alerts } = useFactory();
   const unacknowledgedCount = alerts.filter((a) => !a.acknowledged).length;
 
@@ -23,12 +25,7 @@ function AppShell() {
       case 'production':
         return <Production />;
       case 'maintenance':
-        return (
-          <PlaceholderModule
-            title="Maintenance & Safety (Phase 7)"
-            description="Ready for preventive maintenance task schedules and critical safety incident reporting."
-          />
-        );
+        return <MaintenanceSafety />;
       case 'settings':
         return (
           <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-6 max-w-xl space-y-4">
@@ -54,7 +51,12 @@ function AppShell() {
 
   return (
     <div className="min-h-screen bg-[#0b0d10] text-[#f3f4f6] flex">
-      <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
+      <Sidebar
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        isMobileOpen={isMobileMenuOpen}
+        onCloseMobile={() => setIsMobileMenuOpen(false)}
+      />
 
       <div className="flex-1 flex flex-col min-w-0">
         <TopBar
@@ -64,6 +66,8 @@ function AppShell() {
           onResetDemo={resetDemoData}
           alertCount={unacknowledgedCount}
           onOpenAlerts={() => setActiveTab('overview')}
+          isMobileMenuOpen={isMobileMenuOpen}
+          onToggleMobileMenu={() => setIsMobileMenuOpen((prev) => !prev)}
         />
 
         <main className="flex-1 p-6 overflow-y-auto">{renderPage()}</main>

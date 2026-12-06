@@ -82,8 +82,8 @@ All pages must read from and mutate state exclusively through `useFactory()` so 
 - [x] **Phase 4: Module 2 — Workforce Management (`Workforce.jsx`)** (Shift/status filters, skill badges, qualified machine assignment dropdown, Add Operator modal)
 - [x] **Phase 5: Module 3 — Machine Monitoring (`Machines.jsx`)** (Fleet status grid, `Operating`/`Idle`/`Fault` quick controls, thermal alerts, slide-over Recharts telemetry drawer)
 - [x] **Phase 6: Module 4 — Production Management (`Production.jsx`)** (Batch order cards/table showing Product, Line, Target vs. Completed units, Progress bar, Deadline, Assigned Workers, `+ Log Output`, and `+ New Production Order`)
-- [ ] **Phase 7: Module 5 — Maintenance & Safety (`MaintenanceSafety.jsx`)** (Preventive/predictive maintenance task manager + Safety Incident reporting form updating live dashboard alerts)
-- [ ] **Phase 8: Final QA & Vercel Deployment** (`npm run build` clean check, responsive verification, Vercel deploy)
+- [x] **Phase 7: Module 5 — Maintenance & Safety (`MaintenanceSafety.jsx`)** (Preventive/predictive maintenance task manager + Safety Incident reporting form updating live dashboard alerts)
+- [x] **Phase 8: Final QA & Vercel Deployment** (`npm run build` clean check, responsive verification, Vercel deploy)
 
 ---
 
