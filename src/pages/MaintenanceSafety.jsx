@@ -50,6 +50,7 @@ export default function MaintenanceSafety() {
     toggleMaintenanceComplete,
     reportSafetyIncident,
     resolveSafetyIncident,
+    currentUser,
   } = useFactory();
 
   const [taskFilter, setTaskFilter] = useState('All');
@@ -407,15 +408,20 @@ export default function MaintenanceSafety() {
                       </span>
                     </div>
 
-                    {!inc.resolved && (
-                      <button
-                        type="button"
-                        onClick={() => resolveSafetyIncident(inc.id)}
-                        className="px-3 py-1 rounded-md bg-[#14171d] hover:bg-emerald-500/20 text-xs font-medium text-emerald-400 border border-[#1f242d] hover:border-emerald-500/40 transition-colors"
-                      >
-                        Mark Resolved
-                      </button>
-                    )}
+                    {!inc.resolved &&
+                      (currentUser?.role === 'worker' ? (
+                        <span className="px-2.5 py-1 rounded-md bg-[#14171d] text-[11px] font-medium text-[#9ca3af] border border-[#1f242d]">
+                          Awaiting Admin Sign-off
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => resolveSafetyIncident(inc.id)}
+                          className="px-3 py-1 rounded-md bg-[#14171d] hover:bg-emerald-500/20 text-xs font-medium text-emerald-400 border border-[#1f242d] hover:border-emerald-500/40 transition-colors"
+                        >
+                          Mark Resolved
+                        </button>
+                      ))}
                   </div>
                 </div>
                 );

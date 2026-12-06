@@ -172,7 +172,13 @@ export default function Overview() {
     safetyIncidents,
     alerts,
     acknowledgeAlert,
+    currentUser,
   } = useFactory();
+
+  const assignedStation =
+    currentUser?.role === 'worker' && currentUser.assignedMachineId
+      ? machines.find((m) => m.id === currentUser.assignedMachineId) || null
+      : null;
 
   // Row 1 KPI calculations
   const avgUtilization = machines.length
@@ -242,6 +248,22 @@ export default function Overview() {
 
   return (
     <div className="space-y-6">
+      {currentUser?.role === 'worker' && (
+        <div className="bg-[#14171d] border border-[#1f242d] rounded-xl px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex items-center gap-3">
+            <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              My Assigned Station
+            </span>
+            <span className="text-sm font-semibold text-[#f3f4f6]">
+              {assignedStation
+                ? `${assignedStation.id} — ${assignedStation.name} (${assignedStation.line})`
+                : 'Unassigned — Floor Float'}
+            </span>
+          </div>
+          {assignedStation && <StatusBadge label={assignedStation.status} />}
+        </div>
+      )}
+
       {/* Row 1 — 4 Top KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-5">

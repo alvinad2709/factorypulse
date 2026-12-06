@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Sidebar from './components/Sidebar';
 import TopBar from './components/TopBar';
 import { FactoryProvider, useFactory } from './context/FactoryContext';
@@ -7,12 +7,24 @@ import Workforce from './pages/Workforce';
 import Machines from './pages/Machines';
 import Production from './pages/Production';
 import MaintenanceSafety from './pages/MaintenanceSafety';
+import Login from './pages/Login';
 
 function AppShell() {
   const [activeTab, setActiveTab] = useState('overview');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { isSimulating, setIsSimulating, resetDemoData, alerts } = useFactory();
+  const { isSimulating, setIsSimulating, resetDemoData, alerts, currentUser, logout } =
+    useFactory();
   const unacknowledgedCount = alerts.filter((a) => !a.acknowledged).length;
+
+  useEffect(() => {
+    if (currentUser?.role === 'worker' && activeTab === 'workforce') {
+      setActiveTab('overview');
+    }
+  }, [currentUser, activeTab]);
+
+  if (!currentUser) {
+    return <Login />;
+  }
 
   const renderPage = () => {
     switch (activeTab) {
@@ -56,6 +68,7 @@ function AppShell() {
         setActiveTab={setActiveTab}
         isMobileOpen={isMobileMenuOpen}
         onCloseMobile={() => setIsMobileMenuOpen(false)}
+        currentUser={currentUser}
       />
 
       <div className="flex-1 flex flex-col min-w-0">
@@ -68,6 +81,8 @@ function AppShell() {
           onOpenAlerts={() => setActiveTab('overview')}
           isMobileMenuOpen={isMobileMenuOpen}
           onToggleMobileMenu={() => setIsMobileMenuOpen((prev) => !prev)}
+          currentUser={currentUser}
+          onLogout={logout}
         />
 
         <main className="flex-1 p-6 overflow-y-auto">{renderPage()}</main>

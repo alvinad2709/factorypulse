@@ -36,7 +36,7 @@ const INITIAL_ORDER_FORM = {
 };
 
 export default function Production() {
-  const { productionOrders, workers, logProductionOutput, addProductionOrder } =
+  const { productionOrders, workers, logProductionOutput, addProductionOrder, currentUser } =
     useFactory();
 
   const [statusFilter, setStatusFilter] = useState('All');
@@ -153,14 +153,16 @@ export default function Production() {
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setIsModalOpen(true)}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#f97316] hover:bg-[#ea580c] text-white text-sm font-medium transition-colors shrink-0 self-start lg:self-center"
-        >
-          <Plus className="w-4 h-4" />
-          New Production Order
-        </button>
+        {currentUser?.role !== 'worker' && (
+          <button
+            type="button"
+            onClick={() => setIsModalOpen(true)}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#f97316] hover:bg-[#ea580c] text-white text-sm font-medium transition-colors shrink-0 self-start lg:self-center"
+          >
+            <Plus className="w-4 h-4" />
+            New Production Order
+          </button>
+        )}
       </div>
 
       {/* Filter & Search Bar */}

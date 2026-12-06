@@ -9,6 +9,7 @@ import {
 } from '../data/mockFactoryData';
 
 const STORAGE_KEY = 'factorypulse_v1';
+const USER_STORAGE_KEY = 'factorypulse_user';
 
 const cloneInitialState = () => ({
   workers: INITIAL_WORKERS.map((w) => ({
@@ -50,6 +51,15 @@ const loadInitialState = () => {
   }
 };
 
+function getInitialUser() {
+  try {
+    const raw = localStorage.getItem(USER_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
 const FactoryContext = createContext(null);
 
 export function FactoryProvider({ children }) {
@@ -61,6 +71,7 @@ export function FactoryProvider({ children }) {
   const [safetyIncidents, setSafetyIncidents] = useState(initial.safetyIncidents);
   const [alerts, setAlerts] = useState(initial.alerts);
   const [isSimulating, setIsSimulating] = useState(false);
+  const [currentUser, setCurrentUser] = useState(getInitialUser);
 
   useEffect(() => {
     try {
@@ -294,6 +305,48 @@ export function FactoryProvider({ children }) {
     }
   }, []);
 
+  const loginAsAdmin = useCallback((username) => {
+    const trimmed = typeof username === 'string' ? username.trim() : '';
+    const adminUser = {
+      role: 'admin',
+      name: trimmed || 'Shift Supervisor',
+      id: 'ADMIN-01',
+    };
+    setCurrentUser(adminUser);
+    try {
+      localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(adminUser));
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
+  const loginAsWorker = useCallback(
+    (workerId) => {
+      const worker = workers.find((w) => w.id === workerId);
+      if (!worker) return;
+      const workerUser = {
+        role: 'worker',
+        ...worker,
+      };
+      setCurrentUser(workerUser);
+      try {
+        localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(workerUser));
+      } catch {
+        // Ignore storage errors
+      }
+    },
+    [workers]
+  );
+
+  const logout = useCallback(() => {
+    setCurrentUser(null);
+    try {
+      localStorage.removeItem(USER_STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
   return (
     <FactoryContext.Provider
       value={{
@@ -303,6 +356,10 @@ export function FactoryProvider({ children }) {
         maintenanceTasks,
         safetyIncidents,
         alerts,
+        currentUser,
+        loginAsAdmin,
+        loginAsWorker,
+        logout,
         isSimulating,
         setIsSimulating,
         updateMachineStatus,

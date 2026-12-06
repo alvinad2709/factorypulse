@@ -25,8 +25,14 @@ export default function Sidebar({
   setActiveTab,
   isMobileOpen = false,
   onCloseMobile,
+  currentUser,
 }) {
   const [collapsed, setCollapsed] = useState(false);
+
+  const visibleNavItems =
+    currentUser?.role === 'worker'
+      ? NAV_ITEMS.filter((item) => item.id !== 'workforce')
+      : NAV_ITEMS;
 
   const handleSelectTab = (tabId) => {
     setActiveTab(tabId);
@@ -74,7 +80,7 @@ export default function Sidebar({
         </div>
 
         <nav className="p-3 space-y-1.5">
-          {NAV_ITEMS.map((item) => {
+          {visibleNavItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
 

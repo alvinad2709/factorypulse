@@ -1,4 +1,4 @@
-import { Activity, RotateCcw, Bell, UserCheck, Menu, X } from 'lucide-react';
+import { Activity, RotateCcw, Bell, Menu, X, LogOut } from 'lucide-react';
 
 const PAGE_TITLES = {
   overview: {
@@ -36,6 +36,8 @@ export default function TopBar({
   onOpenAlerts,
   isMobileMenuOpen = false,
   onToggleMobileMenu,
+  currentUser,
+  onLogout,
 }) {
   const current = PAGE_TITLES[activeTab] || PAGE_TITLES.overview;
 
@@ -79,14 +81,16 @@ export default function TopBar({
           <span>{isSimulating ? 'Live Pulse: ON' : 'Simulate Live Pulse'}</span>
         </button>
 
-        <button
-          onClick={onResetDemo}
-          title="Reset simulated data to defaults"
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#1a1e26] text-[#9ca3af] hover:text-[#f3f4f6] border border-[#1f242d] transition-colors"
-        >
-          <RotateCcw className="w-3.5 h-3.5" />
-          <span className="hidden md:inline">Reset Demo</span>
-        </button>
+        {currentUser?.role !== 'worker' && (
+          <button
+            onClick={onResetDemo}
+            title="Reset simulated data to defaults"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#1a1e26] text-[#9ca3af] hover:text-[#f3f4f6] border border-[#1f242d] transition-colors"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span className="hidden md:inline">Reset Demo</span>
+          </button>
+        )}
 
         <button
           onClick={onOpenAlerts}
@@ -104,13 +108,26 @@ export default function TopBar({
         <div className="h-6 w-px bg-[#1f242d] hidden sm:block" />
 
         <div className="hidden sm:flex items-center gap-2.5 pl-1">
-          <div className="w-8 h-8 rounded-full bg-[#1a1e26] border border-[#1f242d] flex items-center justify-center text-[#f97316]">
-            <UserCheck className="w-4 h-4" />
-          </div>
-          <div className="leading-tight">
-            <p className="text-xs font-medium text-[#f3f4f6]">Plant Ops</p>
-            <p className="text-[11px] text-[#9ca3af]">Shift Lead</p>
-          </div>
+          <span
+            className={`px-2.5 py-1 rounded-md text-xs font-semibold border ${
+              currentUser?.role === 'worker'
+                ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20'
+                : 'text-[#f97316] bg-[#f97316]/10 border-[#f97316]/30'
+            }`}
+          >
+            {currentUser?.role === 'worker'
+              ? `${currentUser.name} • Operator`
+              : 'Admin'}
+          </span>
+          <button
+            type="button"
+            onClick={onLogout}
+            title="Logout / Switch Role"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#1a1e26] text-[#9ca3af] hover:text-[#f3f4f6] border border-[#1f242d] transition-colors"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            <span className="hidden xl:inline">Logout / Switch Role</span>
+          </button>
         </div>
       </div>
     </header>
