@@ -27,7 +27,7 @@ export default function Sidebar({
   onCloseMobile,
   currentUser,
 }) {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(true);
 
   const visibleNavItems =
     currentUser?.role === 'worker'
@@ -43,23 +43,23 @@ export default function Sidebar({
     <aside
       className={`${
         !isMobileDrawer && collapsed ? 'w-[76px]' : 'w-64'
-      } bg-[#0b0e14]/95 backdrop-blur-xl border-r border-white/[0.06] flex flex-col justify-between transition-all duration-300 ease-out shrink-0 min-h-screen h-full relative`}
+      } bg-[#141619] border-r border-white/[0.08] flex flex-col justify-between transition-all duration-200 shrink-0 min-h-screen h-full relative`}
     >
       {/* Top Brand + Nav */}
       <div>
         <div
-          className={`h-16 border-b border-white/[0.06] flex items-center relative ${
+          className={`h-16 border-b border-white/[0.08] flex items-center relative ${
             !isMobileDrawer && collapsed ? 'justify-center px-2' : 'justify-between px-4'
           }`}
         >
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(249,115,22,0.35)] ring-1 ring-white/20">
+            <div className="w-9 h-9 rounded-lg bg-[#f97316] accent-btn flex items-center justify-center shrink-0">
               <Factory className="w-5 h-5 text-white" />
             </div>
             {(isMobileDrawer || !collapsed) && (
               <div className="leading-tight overflow-hidden">
-                <span className="font-bold text-base tracking-tight text-white block whitespace-nowrap">
-                  Factory<span className="text-orange-400">Pulse</span>
+                <span className="font-semibold text-base tracking-tight text-white block whitespace-nowrap">
+                  Factory<span className="text-[#f97316]">Pulse</span>
                 </span>
                 <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest whitespace-nowrap">
                   Plant OS v1.0
@@ -74,7 +74,7 @@ export default function Sidebar({
               title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
               className={
                 collapsed
-                  ? 'absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#0e1218] border border-white/[0.12] text-slate-300 hover:text-white hover:border-orange-500/50 flex items-center justify-center shadow-lg transition-colors z-30'
+                  ? 'absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#141619] border border-white/[0.12] text-slate-300 hover:text-white hover:border-[#f97316] flex items-center justify-center transition-colors z-30'
                   : 'p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.06] transition-colors'
               }
             >
@@ -87,7 +87,7 @@ export default function Sidebar({
           )}
         </div>
 
-        <div className="px-3 pt-4 pb-2">
+        <div className="px-3 pt-5 pb-2">
           {(isMobileDrawer || !collapsed) && (
             <p className="px-3 mb-2 text-[10px] font-mono font-semibold uppercase tracking-widest text-slate-500">
               Operations
@@ -103,18 +103,15 @@ export default function Sidebar({
                   key={item.id}
                   onClick={() => handleSelectTab(item.id)}
                   title={!isMobileDrawer && collapsed ? item.label : undefined}
-                  className={`group relative w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
+                  className={`group relative w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors focus:outline-none ${
                     isActive
-                      ? 'bg-gradient-to-r from-orange-500/15 via-orange-500/5 to-transparent text-orange-400 border border-orange-500/25 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)]'
-                      : 'text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent'
+                      ? 'bg-[#f97316]/12 text-[#f97316] border border-[#f97316]/30'
+                      : 'text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent'
                   }`}
                 >
-                  {isActive && (
-                    <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full bg-orange-500 shadow-[0_0_10px_#f97316]" />
-                  )}
                   <Icon
                     className={`w-[18px] h-[18px] shrink-0 transition-colors ${
-                      isActive ? 'text-orange-400' : 'text-slate-400 group-hover:text-slate-200'
+                      isActive ? 'text-[#f97316]' : 'text-slate-400 group-hover:text-white'
                     }`}
                   />
                   {(isMobileDrawer || !collapsed) && (
@@ -128,15 +125,12 @@ export default function Sidebar({
       </div>
 
       {/* Bottom Plant Status */}
-      <div className="p-3 border-t border-white/[0.06]">
-        <div className="bg-white/[0.03] border border-white/[0.06] rounded-xl p-3 flex items-center gap-3">
-          <span className="relative flex h-2.5 w-2.5 shrink-0">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
-          </span>
+      <div className="p-3 border-t border-white/[0.08]">
+        <div className="bg-white/[0.03] border border-white/[0.08] rounded-lg p-3 flex items-center gap-3">
+          <span className="w-2 h-2 rounded-full bg-[#f97316] shrink-0" />
           {(isMobileDrawer || !collapsed) && (
             <div className="overflow-hidden">
-              <p className="text-xs font-semibold text-slate-200 truncate">
+              <p className="text-xs font-semibold text-white truncate">
                 Floor Telemetry Ready
               </p>
               <p className="text-[11px] font-mono text-slate-400 truncate">

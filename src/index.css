@@ -2,16 +2,18 @@
 
 @layer base {
   :root {
+    --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
     --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #07090d;
-    color: #f1f5f9;
+    background-color: #0c0d0f;
+    color: #f4f3ef;
+    line-height: 1.6;
     overflow-x: hidden;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   code, pre, .font-mono {
@@ -19,149 +21,98 @@
   }
 }
 
-/* Precision Industrial Grid Background */
-.bg-industrial-grid {
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+/* Editorial Display Serif Utility */
+.font-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: -0.025em;
 }
 
-/* Subtle Card Surface with Top Edge Highlight */
+/* Restrained Editorial Surface */
 .surface-card {
-  background: linear-gradient(180deg, rgba(20, 25, 35, 0.9) 0%, rgba(13, 17, 24, 0.95) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow: 
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
-    0 10px 30px -10px rgba(0, 0, 0, 0.5);
-}
-
-.surface-card-hover {
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+  background-color: #141619;
+  border: 1px solid rgba(244, 243, 239, 0.09);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .surface-card-hover:hover {
-  border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: 
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
-    0 16px 36px -12px rgba(0, 0, 0, 0.65);
+  border-color: rgba(244, 243, 239, 0.22);
 }
 
 /* =========================================================
-   LIGHT MODE OVERRIDES (html.light)
+   LIGHT MODE — Restrained 3-Color Editorial Paper System
+   Bg: #f7f5f0 | Ink: #141413 | Accent: #c2410c (WCAG AA)
    ========================================================= */
 html.light body {
-  background-color: #f1f5f9;
-  color: #0f172a;
-}
-
-html.light .bg-industrial-grid {
-  background-color: #f1f5f9 !important;
-  background-image: 
-    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-color: #f7f5f0;
+  color: #141413;
 }
 
 html.light .surface-card {
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-  border: 1px solid rgba(15, 23, 42, 0.09);
-  box-shadow: 
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
-    0 8px 24px -8px rgba(15, 23, 42, 0.08);
+  background-color: #ffffff;
+  border: 1px solid rgba(20, 20, 19, 0.12);
 }
 
 html.light .surface-card-hover:hover {
-  border-color: rgba(15, 23, 42, 0.18);
-  box-shadow: 
-    inset 0 1px 0 0 rgba(255, 255, 255, 1),
-    0 14px 30px -10px rgba(15, 23, 42, 0.14);
+  border-color: rgba(20, 20, 19, 0.28);
 }
 
-/* Text visibility in light mode */
-html.light .text-white:not(.bg-gradient-to-r *):not(.bg-gradient-to-br *):not(.bg-orange-500):not(.bg-emerald-500) {
-  color: #0f172a;
+/* Text visibility in light mode (WCAG AA compliant) */
+html.light .text-white:not(.accent-btn *):not(.accent-btn) {
+  color: #141413;
 }
 html.light h1.text-white,
 html.light h2.text-white,
-html.light h3.text-white,
-html.light span.text-white:not(.bg-orange-500):not(.bg-emerald-500) {
-  color: #0f172a;
+html.light h3.text-white {
+  color: #141413;
 }
-html.light .text-slate-100 { color: #0f172a; }
-html.light .text-slate-200 { color: #1e293b; }
-html.light .text-slate-300 { color: #334155; }
-html.light .text-slate-400 { color: #475569; }
-html.light .text-slate-500 { color: #64748b; }
+html.light .text-slate-100,
+html.light .text-\[\#f4f3ef\] { color: #141413; }
+html.light .text-slate-200 { color: #1f1f1d; }
+html.light .text-slate-300 { color: #3f3f46; }
+html.light .text-slate-400,
+html.light .text-\[\#a1a1aa\] { color: #52525b; }
+html.light .text-slate-500 { color: #52525b; }
 
 /* Surface & border overrides in light mode */
+html.light .bg-\[\#0c0d0f\],
 html.light .bg-\[\#07090d\],
 html.light .bg-\[\#07090d\]\/70,
 html.light .bg-\[\#07090d\]\/75,
 html.light .bg-\[\#07090d\]\/80 {
-  background-color: #f1f5f9 !important;
+  background-color: #f7f5f0 !important;
 }
 html.light .bg-\[\#0b0e14\]\/80,
-html.light .bg-\[\#0b0e14\]\/95 {
-  background-color: rgba(255, 255, 255, 0.88) !important;
+html.light .bg-\[\#0b0e14\]\/95,
+html.light .bg-\[\#141619\] {
+  background-color: #ffffff !important;
 }
 html.light .bg-\[\#0e1218\] {
   background-color: #ffffff !important;
 }
 html.light .bg-white\/\[0\.03\],
-html.light .bg-white\/\[0\.04\] {
-  background-color: rgba(15, 23, 42, 0.04) !important;
+html.light .bg-white\/\[0\.04\],
+html.light .bg-white\/\[0\.02\] {
+  background-color: rgba(20, 20, 19, 0.04) !important;
 }
 html.light .hover\:bg-white\/\[0\.04\]:hover,
 html.light .hover\:bg-white\/\[0\.06\]:hover,
 html.light .hover\:bg-white\/\[0\.07\]:hover,
 html.light .hover\:bg-white\/\[0\.08\]:hover {
-  background-color: rgba(15, 23, 42, 0.08) !important;
+  background-color: rgba(20, 20, 19, 0.08) !important;
 }
 html.light .border-white\/\[0\.06\],
 html.light .border-white\/\[0\.07\],
-html.light .border-white\/\[0\.08\] {
-  border-color: rgba(15, 23, 42, 0.1) !important;
+html.light .border-white\/\[0\.08\],
+html.light .border-white\/\[0\.1\],
+html.light .border-white\/\[0\.12\] {
+  border-color: rgba(20, 20, 19, 0.12) !important;
 }
 
-/* Keep solid/gradient button text crisp white */
-html.light button.bg-gradient-to-r,
-html.light button.bg-gradient-to-r span,
-html.light div.bg-gradient-to-br svg {
+/* Keep solid accent buttons crisp white */
+html.light .accent-btn,
+html.light .accent-btn span,
+html.light .accent-btn svg {
   color: #ffffff !important;
-}
-
-/* =========================================================
-   MYSTIQUE SCALE-FLIP TRANSITION
-   ========================================================= */
-@keyframes mystiqueScaleFlip {
-  0% {
-    opacity: 0;
-    transform: perspective(500px) rotateY(0deg) scale(0.8);
-  }
-  20% {
-    opacity: 0.92;
-    transform: perspective(500px) rotateY(75deg) scale(1.06);
-  }
-  50% {
-    opacity: 0.95;
-    transform: perspective(500px) rotateY(180deg) scale(1.03);
-  }
-  80% {
-    opacity: 0.7;
-    transform: perspective(500px) rotateY(255deg) scale(0.95);
-  }
-  100% {
-    opacity: 0;
-    transform: perspective(500px) rotateY(320deg) scale(0.8);
-  }
-}
-
-.mystique-scale {
-  animation: mystiqueScaleFlip 0.72s cubic-bezier(0.33, 1, 0.68, 1) forwards;
-  transform-style: preserve-3d;
-  backface-visibility: visible;
-  will-change: transform, opacity;
-  clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
 }
 
 /* Custom Scrollbar */
@@ -175,15 +126,14 @@ html.light div.bg-gradient-to-br svg {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
+  background: rgba(161, 161, 170, 0.25);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.45);
+  background: rgba(161, 161, 170, 0.45);
 }
 
-/* Tabular Numbers for Telemetry */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }

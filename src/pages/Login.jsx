@@ -43,167 +43,245 @@ export default function Login({ theme = 'dark', onToggleTheme }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#07090d] bg-industrial-grid text-slate-100 flex flex-col items-center justify-center p-6 relative overflow-hidden">
-      {onToggleTheme && (
-        <button
-          type="button"
-          onClick={onToggleTheme}
-          title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-          aria-label="Toggle color theme"
-          className="fixed top-5 right-5 z-20 p-2.5 rounded-xl bg-white/[0.04] text-slate-300 hover:text-white hover:bg-white/[0.08] border border-white/[0.08] transition-colors backdrop-blur-md"
-        >
-          {theme === 'dark' ? (
-            <Sun className="w-4 h-4 text-amber-400" />
-          ) : (
-            <Moon className="w-4 h-4 text-slate-700" />
-          )}
-        </button>
-      )}
-      {/* Ambient background glows */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div
-          className={`absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full blur-[140px] transition-colors duration-500 ${
-            activeRole === 'admin' ? 'bg-orange-500/10' : 'bg-emerald-500/10'
-          }`}
-        />
-      </div>
-
-      <div className="w-full max-w-md space-y-6 relative z-10">
-        {/* Brand Header */}
-        <div className="text-center space-y-3">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 shadow-[0_0_30px_rgba(249,115,22,0.35)] ring-1 ring-white/20">
-            <Factory className="w-7 h-7 text-white" />
+    <div className="min-h-screen bg-[#0c0d0f] text-[#f4f3ef] flex flex-col justify-between px-6 py-8 sm:px-12 lg:px-20">
+      {/* Top Editorial Bar */}
+      <header className="max-w-7xl w-full mx-auto flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded-lg bg-[#f97316] flex items-center justify-center accent-btn">
+            <Factory className="w-5 h-5 text-white" />
           </div>
-          <div>
-            <h1 className="text-3xl font-extrabold tracking-tight text-white">
-              Factory<span className="text-orange-400">Pulse</span>
-            </h1>
-            <p className="text-sm text-slate-400 mt-1">
-              Industrial Operations & Workforce Command
-            </p>
-          </div>
+          <span className="font-semibold text-base tracking-tight text-white">
+            Factory<span className="text-[#f97316]">Pulse</span>
+          </span>
         </div>
 
-        {/* Single Centered Card */}
-        <div className="w-full surface-card rounded-2xl p-6 sm:p-8 space-y-6">
-          {/* Role Switcher Toggle */}
-          <div className="bg-[#07090d]/80 p-1 rounded-xl border border-white/[0.06] grid grid-cols-2 gap-1">
-            <button
-              type="button"
-              onClick={() => handleRoleSwitch('admin')}
-              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs font-semibold transition-all duration-200 ${
-                activeRole === 'admin'
-                  ? 'bg-gradient-to-r from-orange-500 to-amber-600 text-white shadow-[0_0_16px_rgba(249,115,22,0.3)]'
-                  : 'text-slate-400 hover:text-slate-200'
+        {onToggleTheme && (
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            aria-label="Toggle color theme"
+            className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white/[0.04] text-slate-300 hover:text-white hover:bg-white/[0.08] border border-white/[0.08] text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#f97316]/50"
+          >
+            {theme === 'dark' ? (
+              <>
+                <Sun className="w-4 h-4 text-[#f97316]" />
+                <span className="hidden sm:inline">Light Paper</span>
+              </>
+            ) : (
+              <>
+                <Moon className="w-4 h-4" />
+                <span className="hidden sm:inline">Dark Ink</span>
+              </>
+            )}
+          </button>
+        )}
+      </header>
+
+      {/* Asymmetric Split Hero */}
+      <main className="max-w-7xl w-full mx-auto my-auto py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        {/* Left: Editorial Hero (7 cols) */}
+        <section className="lg:col-span-7 space-y-8">
+          <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full border border-white/[0.12] text-xs font-mono uppercase tracking-widest text-slate-400 transition-colors duration-300">
+            <span
+              className={`w-1.5 h-1.5 rounded-full transition-colors duration-300 ${
+                activeRole === 'admin' ? 'bg-[#f97316]' : 'bg-emerald-500'
               }`}
-            >
-              <ShieldCheck className="w-4 h-4" />
-              Admin
-            </button>
-            <button
-              type="button"
-              onClick={() => handleRoleSwitch('worker')}
-              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs font-semibold transition-all duration-200 ${
-                activeRole === 'worker'
-                  ? 'bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-[0_0_16px_rgba(16,185,129,0.3)]'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              <HardHat className="w-4 h-4" />
-              Worker
-            </button>
+            />
+            <span>
+              Unit 04 • {activeRole === 'admin' ? 'Command Center Clearance' : 'Operator Floor Terminal'}
+            </span>
           </div>
 
-          {error && (
-            <div className="flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs font-medium">
-              <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
-              <span>{error}</span>
-            </div>
-          )}
+          <h1 className="font-editorial text-5xl sm:text-6xl lg:text-7xl leading-[0.98] text-white">
+            Clarity on the{' '}
+            <span className="italic text-[#f97316]">factory floor,</span>
+            <br />
+            in real time.
+          </h1>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <p className="text-base sm:text-lg text-slate-400 leading-relaxed max-w-xl">
+            FactoryPulse unifies machine telemetry, shift workforce assignments, batch production targets, and preventive safety logs into one disciplined operational command center.
+          </p>
+
+          {/* Editorial Spec Strip */}
+          <div className="pt-6 border-t border-white/[0.08] grid grid-cols-3 gap-6 max-w-lg">
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                Username
-              </label>
-              <input
-                type="text"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder={
-                  activeRole === 'admin' ? 'Enter admin username' : 'Enter worker username'
-                }
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#07090d]/70 border border-white/[0.08] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-500/60 focus:ring-1 focus:ring-orange-500/30 transition-all"
-              />
+              <p className="font-editorial text-3xl text-white tabular-nums">6</p>
+              <p className="text-xs text-slate-400 mt-1 leading-snug">Monitored CNC &amp; Assembly Lines</p>
             </div>
-
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                Password
-              </label>
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter password"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#07090d]/70 border border-white/[0.08] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-500/60 focus:ring-1 focus:ring-orange-500/30 transition-all"
-              />
+              <p className="font-editorial text-3xl text-white tabular-nums">8</p>
+              <p className="text-xs text-slate-400 mt-1 leading-snug">Certified Shift Operators</p>
+            </div>
+            <div>
+              <p className="font-editorial text-3xl text-[#f97316] tabular-nums">24/7</p>
+              <p className="text-xs text-slate-400 mt-1 leading-snug">Thermal &amp; Fault Telemetry</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Right: Access Card (5 cols) */}
+        <section className="lg:col-span-5">
+          <div className="surface-card rounded-2xl p-7 sm:p-9 space-y-6">
+            <div className="space-y-1">
+              <h2 className="font-editorial text-3xl text-white">Station Access</h2>
+              <p className="text-sm text-slate-400 leading-relaxed">
+                Select your operational role to enter the command center.
+              </p>
             </div>
 
-            {activeRole === 'admin' ? (
-              <div>
-                <label className="flex items-center gap-1.5 text-xs font-medium text-slate-300 mb-1.5">
-                  <Lock className="w-3.5 h-3.5 text-orange-400" />
-                  Admin Security Key
-                </label>
-                <input
-                  type="password"
-                  value={securityKey}
-                  onChange={(e) => setSecurityKey(e.target.value)}
-                  placeholder="Enter admin security key"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#07090d]/70 border border-white/[0.08] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-500/60 focus:ring-1 focus:ring-orange-500/30 transition-all font-mono"
-                />
-                <p className="text-[11px] text-slate-500 mt-1.5">
-                  Restricted to authorized plant administrators
-                </p>
-              </div>
-            ) : (
-              <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                  Select Operator Profile / Role
-                </label>
-                <select
-                  value={selectedWorkerId}
-                  onChange={(e) => setSelectedWorkerId(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#07090d]/70 border border-white/[0.08] text-xs text-white focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/30 transition-all"
-                >
-                  {workers.map((w) => (
-                    <option key={w.id} value={w.id} className="bg-[#0e1218]">
-                      {w.name} ({w.id}) — {w.role}
-                    </option>
-                  ))}
-                </select>
+            {/* Sliding Role Switcher */}
+            <div className="relative bg-[#0c0d0f] p-1 rounded-xl border border-white/[0.08] grid grid-cols-2">
+              <div
+                aria-hidden="true"
+                className={`absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-lg transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  activeRole === 'admin'
+                    ? 'translate-x-0 bg-[#f97316]'
+                    : 'translate-x-full bg-emerald-600'
+                }`}
+              />
+              <button
+                type="button"
+                onClick={() => handleRoleSwitch('admin')}
+                className={`relative z-10 flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs font-semibold transition-colors duration-200 focus:outline-none ${
+                  activeRole === 'admin'
+                    ? 'text-white accent-btn'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                <ShieldCheck className="w-4 h-4" />
+                <span>Admin</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleRoleSwitch('worker')}
+                className={`relative z-10 flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs font-semibold transition-colors duration-200 focus:outline-none ${
+                  activeRole === 'worker'
+                    ? 'text-white accent-btn'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                <HardHat className="w-4 h-4" />
+                <span>Operator</span>
+              </button>
+            </div>
+
+            {error && (
+              <div className="flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-medium">
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>{error}</span>
               </div>
             )}
 
-            <button
-              type="submit"
-              className={`w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-white text-sm font-semibold transition-all duration-200 mt-2 ${
-                activeRole === 'admin'
-                  ? 'bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-400 hover:to-amber-500 shadow-[0_0_24px_rgba(249,115,22,0.3)]'
-                  : 'bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 shadow-[0_0_24px_rgba(16,185,129,0.3)]'
-              }`}
-            >
-              <span>
-                {activeRole === 'admin'
-                  ? 'Enter Admin Command Center'
-                  : 'Enter Operator Station'}
-              </span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </form>
-        </div>
-      </div>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                  Username
+                </label>
+                <input
+                  type="text"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder={
+                    activeRole === 'admin' ? 'Enter admin username' : 'Enter operator username'
+                  }
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0c0d0f] border border-white/[0.1] text-sm text-white placeholder-slate-500 transition-colors focus:outline-none focus:border-[#f97316]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                  Password
+                </label>
+                <input
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter password"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0c0d0f] border border-white/[0.1] text-sm text-white placeholder-slate-500 transition-colors focus:outline-none focus:border-[#f97316]"
+                />
+              </div>
+
+              {/* Smooth Role-Specific Field Crossfade/Slide */}
+              <div className="relative overflow-hidden">
+                <div
+                  className={`transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    activeRole === 'admin'
+                      ? 'opacity-100 translate-x-0 relative'
+                      : 'opacity-0 -translate-x-4 pointer-events-none absolute inset-0'
+                  }`}
+                >
+                  <label className="flex items-center gap-1.5 text-xs font-medium text-slate-300 mb-1.5">
+                    <Lock className="w-3.5 h-3.5 text-[#f97316]" />
+                    Admin Security Key
+                  </label>
+                  <input
+                    type="password"
+                    value={securityKey}
+                    onChange={(e) => setSecurityKey(e.target.value)}
+                    placeholder="Enter security key"
+                    tabIndex={activeRole === 'admin' ? 0 : -1}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#0c0d0f] border border-white/[0.1] text-sm text-white placeholder-slate-500 font-mono transition-colors focus:outline-none focus:border-[#f97316]"
+                  />
+                  <p className="text-[11px] text-slate-400 mt-1.5">
+                    Restricted to authorized plant administrators.
+                  </p>
+                </div>
+
+                <div
+                  className={`transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    activeRole === 'worker'
+                      ? 'opacity-100 translate-x-0 relative'
+                      : 'opacity-0 translate-x-4 pointer-events-none absolute inset-0'
+                  }`}
+                >
+                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                    Operator Profile
+                  </label>
+                  <select
+                    value={selectedWorkerId}
+                    onChange={(e) => setSelectedWorkerId(e.target.value)}
+                    tabIndex={activeRole === 'worker' ? 0 : -1}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#0c0d0f] border border-white/[0.1] text-xs text-white transition-colors focus:outline-none focus:border-emerald-500"
+                  >
+                    {workers.map((w) => (
+                      <option key={w.id} value={w.id} className="bg-[#141619]">
+                        {w.name} ({w.id}) — {w.role}
+                      </option>
+                    ))}
+                  </select>
+                  <p className="text-[11px] text-slate-400 mt-1.5">
+                    Direct floor terminal access for assigned shift operators.
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                className={`accent-btn w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-white text-sm font-semibold transition-all duration-300 focus:outline-none focus:ring-2 mt-2 ${
+                  activeRole === 'admin'
+                    ? 'bg-[#f97316] hover:bg-[#ea580c] focus:ring-[#f97316]/50'
+                    : 'bg-emerald-600 hover:bg-emerald-500 focus:ring-emerald-500/50'
+                }`}
+              >
+                <span>
+                  {activeRole === 'admin'
+                    ? 'Enter Command Center'
+                    : 'Enter Operator Station'}
+                </span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      {/* Subtle Editorial Footer */}
+      <footer className="max-w-7xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 border-t border-white/[0.06] pt-6">
+        <span>FactoryPulse Plant OS v1.0</span>
+        <span className="font-mono">Local Telemetry • WCAG AA Editorial System</span>
+      </footer>
     </div>
   );
 }

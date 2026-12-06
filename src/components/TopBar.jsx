@@ -81,22 +81,22 @@ export default function TopBar({
   };
 
   return (
-    <header className="h-16 bg-[#0b0e14]/80 backdrop-blur-xl border-b border-white/[0.06] px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
+    <header className="h-16 bg-[#141619] border-b border-white/[0.08] px-4 sm:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
       {/* Left Page Heading + Mobile Menu Toggle */}
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
           onClick={onToggleMobileMenu}
           aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="lg:hidden p-2 rounded-xl bg-white/[0.04] text-slate-400 hover:text-white border border-white/[0.08] transition-colors shrink-0"
+          className="lg:hidden p-2 rounded-lg bg-white/[0.04] text-slate-400 hover:text-white border border-white/[0.08] transition-colors shrink-0"
         >
           {isMobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
         </button>
         <div className="min-w-0">
-          <h1 className="text-base sm:text-lg font-bold tracking-tight text-white leading-tight truncate">
+          <h1 className="font-editorial text-xl sm:text-2xl text-white leading-none truncate">
             {current.title}
           </h1>
-          <p className="text-xs text-slate-400 hidden sm:block truncate">
+          <p className="text-xs text-slate-400 hidden sm:block truncate mt-0.5">
             {current.subtitle}
           </p>
         </div>

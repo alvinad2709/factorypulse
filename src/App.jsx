@@ -95,7 +95,7 @@ function AppShell() {
             <div className="pt-2">
               <button
                 onClick={resetDemoData}
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-400 hover:to-amber-500 text-white text-sm font-semibold shadow-[0_0_20px_rgba(249,115,22,0.3)] transition-all"
+                className="accent-btn px-4 py-2.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] text-white text-sm font-semibold transition-colors"
               >
                 Reset Local Factory State
               </button>
@@ -108,13 +108,8 @@ function AppShell() {
   };
 
   return (
-    <div className="min-h-screen bg-[#07090d] bg-industrial-grid text-slate-100 flex relative">
+    <div className="min-h-screen bg-[#0c0d0f] text-[#f4f3ef] flex relative">
       <MystiqueTransition active={transitionState.active} targetTheme={transitionState.targetTheme} />
-      {/* Ambient top-left radial glow */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
-        <div className="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-orange-500/[0.04] blur-[120px]" />
-        <div className="absolute top-[10%] right-[5%] w-[35%] h-[35%] rounded-full bg-cyan-500/[0.03] blur-[120px]" />
-      </div>
 
       <Sidebar
         activeTab={activeTab}
@@ -140,8 +135,8 @@ function AppShell() {
           onToggleTheme={handleToggleTheme}
         />
 
-        <main className="flex-1 p-5 sm:p-8 overflow-y-auto">
-          <div className="max-w-[1600px] mx-auto w-full">{renderPage()}</div>
+        <main className="flex-1 p-6 sm:p-10 overflow-y-auto">
+          <div className="max-w-7xl mx-auto w-full">{renderPage()}</div>
         </main>
       </div>
     </div>
