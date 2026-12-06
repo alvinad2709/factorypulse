@@ -4,6 +4,7 @@ import TopBar from './components/TopBar';
 import { FactoryProvider, useFactory } from './context/FactoryContext';
 import Overview from './pages/Overview';
 import Workforce from './pages/Workforce';
+import Machines from './pages/Machines';
 
 function AppShell() {
   const [activeTab, setActiveTab] = useState('overview');
@@ -17,12 +18,7 @@ function AppShell() {
       case 'workforce':
         return <Workforce />;
       case 'machines':
-        return (
-          <PlaceholderModule
-            title="Machine Monitoring (Phase 5)"
-            description="Ready for fleet telemetry cards, Operating / Idle / Fault quick toggles, and Recharts thermal drawer."
-          />
-        );
+        return <Machines />;
       case 'production':
         return (
           <PlaceholderModule
