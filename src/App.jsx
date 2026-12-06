@@ -1,25 +1,18 @@
 import { useState } from 'react';
 import Sidebar from './components/Sidebar';
 import TopBar from './components/TopBar';
+import { FactoryProvider, useFactory } from './context/FactoryContext';
+import Overview from './pages/Overview';
 
-export default function App() {
+function AppShell() {
   const [activeTab, setActiveTab] = useState('overview');
-  const [isSimulating, setIsSimulating] = useState(false);
-
-  const handleResetDemo = () => {
-    localStorage.removeItem('factorypulse_v1');
-    setIsSimulating(false);
-  };
+  const { isSimulating, setIsSimulating, resetDemoData, alerts } = useFactory();
+  const unacknowledgedCount = alerts.filter((a) => !a.acknowledged).length;
 
   const renderPage = () => {
     switch (activeTab) {
       case 'overview':
-        return (
-          <PlaceholderModule
-            title="Operations Dashboard (Phase 3)"
-            description="Ready for FactoryContext KPI cards, 6 live floor-question tiles, Recharts production/status charts, and live alert feed."
-          />
-        );
+        return <Overview />;
       case 'workforce':
         return (
           <PlaceholderModule
@@ -59,7 +52,7 @@ export default function App() {
               <code className="text-[#f97316]">factorypulse_v1</code>.
             </p>
             <button
-              onClick={handleResetDemo}
+              onClick={resetDemoData}
               className="px-4 py-2 rounded-lg bg-[#f97316] hover:bg-[#ea580c] text-white text-sm font-medium transition-colors"
             >
               Reset Local Factory State
@@ -80,14 +73,22 @@ export default function App() {
           activeTab={activeTab}
           isSimulating={isSimulating}
           onToggleSimulate={() => setIsSimulating((prev) => !prev)}
-          onResetDemo={handleResetDemo}
-          alertCount={3}
+          onResetDemo={resetDemoData}
+          alertCount={unacknowledgedCount}
           onOpenAlerts={() => setActiveTab('overview')}
         />
 
         <main className="flex-1 p-6 overflow-y-auto">{renderPage()}</main>
       </div>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <FactoryProvider>
+      <AppShell />
+    </FactoryProvider>
   );
 }
 
