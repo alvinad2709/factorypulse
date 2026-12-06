@@ -129,10 +129,8 @@ export default function Overview() {
   // Row 4 Live Alerts & Machine Floor Monitor
   const unacknowledgedAlerts = alerts.filter((a) => !a.acknowledged);
 
-  const getAssignedOperatorName = (machineId) => {
-    const match = workers.find((w) => w.assignedMachineId === machineId);
-    return match ? match.name : 'Unassigned';
-  };
+  const getAssignedOperators = (machineId) =>
+    workers.filter((w) => w.assignedMachineId === machineId);
 
   return (
     <div className="space-y-6">
@@ -505,8 +503,18 @@ export default function Overview() {
                     <td className="py-2.5 pr-3 text-[#9ca3af] whitespace-nowrap">
                       {machine.line}
                     </td>
-                    <td className="py-2.5 pr-3 text-[#f3f4f6] whitespace-nowrap">
-                      {getAssignedOperatorName(machine.id)}
+                    <td className="py-2.5 pr-3 text-[#f3f4f6]">
+                      {(() => {
+                        const assigned = getAssignedOperators(machine.id);
+                        if (assigned.length === 0) {
+                          return <span className="text-[#9ca3af]">Unassigned</span>;
+                        }
+                        return assigned
+                          .map((w) =>
+                            w.status !== 'Active' ? `${w.name} (${w.status})` : w.name
+                          )
+                          .join(', ');
+                      })()}
                     </td>
                     <td className="py-2.5 pr-3 whitespace-nowrap">
                       <span

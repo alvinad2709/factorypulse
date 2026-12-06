@@ -3,6 +3,7 @@ import Sidebar from './components/Sidebar';
 import TopBar from './components/TopBar';
 import { FactoryProvider, useFactory } from './context/FactoryContext';
 import Overview from './pages/Overview';
+import Workforce from './pages/Workforce';
 
 function AppShell() {
   const [activeTab, setActiveTab] = useState('overview');
@@ -14,12 +15,7 @@ function AppShell() {
       case 'overview':
         return <Overview />;
       case 'workforce':
-        return (
-          <PlaceholderModule
-            title="Workforce Management (Phase 4)"
-            description="Ready for shift roster filters, certification tags, Add Operator modal, and qualified machine assignments."
-          />
-        );
+        return <Workforce />;
       case 'machines':
         return (
           <PlaceholderModule
