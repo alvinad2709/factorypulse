@@ -108,33 +108,33 @@ export default function Production() {
       {/* Top Summary Strip + Primary Action */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 flex-1">
-          <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4">
-            <div className="flex items-center justify-between text-xs text-[#9ca3af] mb-1">
+          <div className="surface-card surface-card-hover rounded-2xl p-4">
+            <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
               <span>Total Batch Orders</span>
               <ClipboardList className="w-4 h-4 text-[#f97316]" />
             </div>
-            <div className="text-xl font-bold text-[#f3f4f6]">{totalOrders}</div>
+            <div className="text-xl font-bold text-slate-100">{totalOrders}</div>
           </div>
 
-          <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4">
-            <div className="flex items-center justify-between text-xs text-[#9ca3af] mb-1">
+          <div className="surface-card surface-card-hover rounded-2xl p-4">
+            <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
               <span>Shift Units Produced</span>
               <PackageCheck className="w-4 h-4 text-[#f97316]" />
             </div>
-            <div className="text-xl font-bold text-[#f3f4f6]">
+            <div className="text-xl font-bold text-slate-100">
               {totalCompleted.toLocaleString()}{' '}
-              <span className="text-xs font-normal text-[#9ca3af]">
+              <span className="text-xs font-normal text-slate-400">
                 / {totalTarget.toLocaleString()} ({overallPct}%)
               </span>
             </div>
           </div>
 
-          <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4">
-            <div className="flex items-center justify-between text-xs text-[#9ca3af] mb-1">
+          <div className="surface-card surface-card-hover rounded-2xl p-4">
+            <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
               <span>Active / Delayed</span>
               <AlertTriangle className="w-4 h-4 text-amber-400" />
             </div>
-            <div className="text-xl font-bold text-[#f3f4f6]">
+            <div className="text-xl font-bold text-slate-100">
               {activeDelayedCount}{' '}
               {delayedCount > 0 && (
                 <span className="text-xs font-medium text-rose-400">
@@ -144,8 +144,8 @@ export default function Production() {
             </div>
           </div>
 
-          <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4">
-            <div className="flex items-center justify-between text-xs text-[#9ca3af] mb-1">
+          <div className="surface-card surface-card-hover rounded-2xl p-4">
+            <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
               <span>Completed Batches</span>
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
             </div>
@@ -166,15 +166,15 @@ export default function Production() {
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="surface-card surface-card-hover rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 text-[#9ca3af] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by order ID, product, or line..."
-            className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-sm text-[#f3f4f6] placeholder-[#9ca3af] focus:outline-none focus:border-[#f97316]"
+            className="w-full pl-9 pr-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.07] text-sm text-slate-100 placeholder-[#9ca3af] focus:outline-none focus:border-[#f97316]"
           />
         </div>
 
@@ -187,7 +187,7 @@ export default function Production() {
               className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                 statusFilter === status
                   ? 'bg-[#f97316] text-white border-[#f97316]'
-                  : 'bg-[#1a1e26] text-[#9ca3af] border-[#1f242d] hover:text-[#f3f4f6]'
+                  : 'bg-white/[0.04] text-slate-400 border-white/[0.07] hover:text-slate-100'
               }`}
             >
               {status}
@@ -198,7 +198,7 @@ export default function Production() {
 
       {/* Production Batch Cards */}
       {filteredOrders.length === 0 ? (
-        <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-10 text-center text-sm text-[#9ca3af]">
+        <div className="surface-card surface-card-hover rounded-2xl p-10 text-center text-sm text-slate-400">
           No production orders match the current filter or search query.
         </div>
       ) : (
@@ -219,28 +219,28 @@ export default function Production() {
             return (
               <div
                 key={order.id}
-                className="bg-[#14171d] border border-[#1f242d] rounded-xl p-5 flex flex-col justify-between gap-4"
+                className="surface-card surface-card-hover rounded-2xl p-5 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-4">
                   {/* Card Header */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="px-2 py-0.5 rounded text-xs font-mono font-semibold bg-[#1a1e26] text-[#f97316] border border-[#1f242d]">
+                        <span className="px-2 py-0.5 rounded text-xs font-mono font-semibold bg-white/[0.04] text-[#f97316] border border-white/[0.07]">
                           {order.id}
                         </span>
-                        <span className="text-xs text-[#9ca3af] truncate">
+                        <span className="text-xs text-slate-400 truncate">
                           {order.line}
                         </span>
                       </div>
-                      <h3 className="text-base font-semibold text-[#f3f4f6] mt-1.5">
+                      <h3 className="text-base font-semibold text-slate-100 mt-1.5">
                         {order.productName}
                       </h3>
                     </div>
                     <span
                       className={`shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium border ${
                         STATUS_BADGE_CLASSES[order.status] ||
-                        'text-[#9ca3af] bg-[#1a1e26] border-[#1f242d]'
+                        'text-slate-400 bg-white/[0.04] border-white/[0.07]'
                       }`}
                     >
                       {order.status}
@@ -250,8 +250,8 @@ export default function Production() {
                   {/* Target vs. Completed Progress */}
                   <div>
                     <div className="flex items-center justify-between text-xs mb-1.5">
-                      <span className="text-[#9ca3af]">
-                        <span className="text-[#f3f4f6] font-semibold">
+                      <span className="text-slate-400">
+                        <span className="text-slate-100 font-semibold">
                           {order.completedUnits.toLocaleString()}
                         </span>{' '}
                         / {order.targetUnits.toLocaleString()} units
@@ -264,7 +264,7 @@ export default function Production() {
                         {pct}%
                       </span>
                     </div>
-                    <div className="w-full h-3 bg-[#1a1e26] rounded-full overflow-hidden">
+                    <div className="w-full h-3 bg-white/[0.04] rounded-full overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all duration-300 ${
                           isCompleted ? 'bg-[#10b981]' : 'bg-[#f97316]'
@@ -276,20 +276,20 @@ export default function Production() {
 
                   {/* Metadata Row: Deadline + Assigned Operators */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                    <div className="flex items-center gap-1.5 text-xs text-[#9ca3af]">
+                    <div className="flex items-center gap-1.5 text-xs text-slate-400">
                       <Clock className="w-3.5 h-3.5 text-[#f97316]" />
                       <span>Deadline: {order.deadline}</span>
                     </div>
 
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <Users className="w-3.5 h-3.5 text-[#9ca3af] shrink-0" />
+                      <Users className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                       {assignedOperators.length === 0 ? (
-                        <span className="text-xs text-[#9ca3af]">Unassigned</span>
+                        <span className="text-xs text-slate-400">Unassigned</span>
                       ) : (
                         assignedOperators.map((op) => (
                           <span
                             key={op.id}
-                            className="px-2 py-0.5 rounded text-xs bg-[#1a1e26] text-[#f3f4f6] border border-[#1f242d]"
+                            className="px-2 py-0.5 rounded text-xs bg-white/[0.04] text-slate-100 border border-white/[0.07]"
                           >
                             {op.name}
                           </span>
@@ -301,15 +301,15 @@ export default function Production() {
 
                 {/* Inline Output Logger */}
                 {!isCompleted && (
-                  <div className="pt-3 border-t border-[#1f242d] flex flex-wrap items-center justify-between gap-2">
+                  <div className="pt-3 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-xs text-[#9ca3af] mr-1">Log Output:</span>
+                      <span className="text-xs text-slate-400 mr-1">Log Output:</span>
                       {[10, 25, 50].map((qty) => (
                         <button
                           key={qty}
                           type="button"
                           onClick={() => logProductionOutput(order.id, qty)}
-                          className="px-2.5 py-1 rounded-md bg-[#1a1e26] hover:bg-[#f97316] text-xs font-medium text-[#f3f4f6] border border-[#1f242d] hover:border-[#f97316] transition-colors"
+                          className="px-2.5 py-1 rounded-md bg-white/[0.04] hover:bg-[#f97316] text-xs font-medium text-slate-100 border border-white/[0.07] hover:border-[#f97316] transition-colors"
                         >
                           +{qty}
                         </button>
@@ -328,7 +328,7 @@ export default function Production() {
                           }))
                         }
                         placeholder="Qty"
-                        className="w-20 px-2.5 py-1 rounded-md bg-[#1a1e26] border border-[#1f242d] text-xs text-[#f3f4f6] placeholder-[#9ca3af] focus:outline-none focus:border-[#f97316]"
+                        className="w-20 px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.07] text-xs text-slate-100 placeholder-[#9ca3af] focus:outline-none focus:border-[#f97316]"
                       />
                       <button
                         type="button"
@@ -349,15 +349,15 @@ export default function Production() {
       {/* New Production Order Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="bg-[#14171d] border border-[#1f242d] rounded-xl w-full max-w-lg p-6 space-y-5">
+          <div className="surface-card surface-card-hover rounded-2xl w-full max-w-lg p-6 space-y-5">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-semibold text-[#f3f4f6]">
+              <h3 className="text-base font-semibold text-slate-100">
                 New Production Order
               </h3>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="p-1 rounded-lg text-[#9ca3af] hover:text-[#f3f4f6] hover:bg-[#1a1e26]"
+                className="p-1 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/[0.04]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -365,7 +365,7 @@ export default function Production() {
 
             <form onSubmit={handleCreateOrder} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-[#9ca3af] mb-1">
+                <label className="block text-xs font-medium text-slate-400 mb-1">
                   Product Name *
                 </label>
                 <input
@@ -376,13 +376,13 @@ export default function Production() {
                     setFormData((prev) => ({ ...prev, productName: e.target.value }))
                   }
                   placeholder="e.g. Stator Core Assemblies"
-                  className="w-full px-3 py-2 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-sm text-[#f3f4f6] placeholder-[#9ca3af] focus:outline-none focus:border-[#f97316]"
+                  className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.07] text-sm text-slate-100 placeholder-[#9ca3af] focus:outline-none focus:border-[#f97316]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#9ca3af] mb-1">
+                  <label className="block text-xs font-medium text-slate-400 mb-1">
                     Production Line
                   </label>
                   <select
@@ -390,7 +390,7 @@ export default function Production() {
                     onChange={(e) =>
                       setFormData((prev) => ({ ...prev, line: e.target.value }))
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-sm text-[#f3f4f6] focus:outline-none focus:border-[#f97316]"
+                    className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.07] text-sm text-slate-100 focus:outline-none focus:border-[#f97316]"
                   >
                     {PRODUCTION_LINES.map((line) => (
                       <option key={line} value={line}>
@@ -401,7 +401,7 @@ export default function Production() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#9ca3af] mb-1">
+                  <label className="block text-xs font-medium text-slate-400 mb-1">
                     Target Units *
                   </label>
                   <input
@@ -412,13 +412,13 @@ export default function Production() {
                     onChange={(e) =>
                       setFormData((prev) => ({ ...prev, targetUnits: e.target.value }))
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-sm text-[#f3f4f6] focus:outline-none focus:border-[#f97316]"
+                    className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.07] text-sm text-slate-100 focus:outline-none focus:border-[#f97316]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#9ca3af] mb-1">
+                <label className="block text-xs font-medium text-slate-400 mb-1">
                   Deadline
                 </label>
                 <input
@@ -427,12 +427,12 @@ export default function Production() {
                   onChange={(e) =>
                     setFormData((prev) => ({ ...prev, deadline: e.target.value }))
                   }
-                  className="w-full px-3 py-2 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-sm text-[#f3f4f6] focus:outline-none focus:border-[#f97316]"
+                  className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.07] text-sm text-slate-100 focus:outline-none focus:border-[#f97316]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#9ca3af] mb-2">
+                <label className="block text-xs font-medium text-slate-400 mb-2">
                   Assign Operators
                 </label>
                 <div className="flex flex-wrap gap-2 max-h-36 overflow-y-auto">
@@ -446,7 +446,7 @@ export default function Production() {
                         className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
                           selected
                             ? 'bg-[#f97316]/15 text-[#f97316] border-[#f97316]/40'
-                            : 'bg-[#1a1e26] text-[#9ca3af] border-[#1f242d] hover:text-[#f3f4f6]'
+                            : 'bg-white/[0.04] text-slate-400 border-white/[0.07] hover:text-slate-100'
                         }`}
                       >
                         {selected && <Check className="w-3 h-3" />}
@@ -457,11 +457,11 @@ export default function Production() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-2 border-t border-[#1f242d]">
+              <div className="flex items-center justify-end gap-3 pt-2 border-t border-white/[0.07]">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-lg bg-[#1a1e26] hover:bg-[#1f242d] text-sm text-[#9ca3af] transition-colors"
+                  className="px-4 py-2 rounded-lg bg-white/[0.04] hover:bg-[#1f242d] text-sm text-slate-400 transition-colors"
                 >
                   Cancel
                 </button>

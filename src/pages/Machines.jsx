@@ -48,8 +48,8 @@ const PRIORITY_BADGE_CLASSES = {
 };
 
 const DARK_TOOLTIP_STYLE = {
-  backgroundColor: '#14171d',
-  borderColor: '#1f242d',
+  backgroundColor: '#0e1218',
+  borderColor: 'rgba(255,255,255,0.1)',
   borderRadius: '0.5rem',
   color: '#f3f4f6',
   fontSize: '12px',
@@ -128,32 +128,32 @@ export default function Machines() {
     <div className="space-y-6">
       {/* Top Fleet Summary */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs text-[#9ca3af] mb-1">
+        <div className="surface-card surface-card-hover rounded-2xl p-4">
+          <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
             <span>Total Fleet</span>
             <Cpu className="w-4 h-4 text-[#f97316]" />
           </div>
-          <div className="text-2xl font-bold text-[#f3f4f6]">{totalFleet}</div>
+          <div className="text-2xl font-bold text-slate-100">{totalFleet}</div>
         </div>
 
-        <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs text-[#9ca3af] mb-1">
+        <div className="surface-card surface-card-hover rounded-2xl p-4">
+          <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
             <span>Operating</span>
             <CheckCircle2 className="w-4 h-4 text-emerald-400" />
           </div>
           <div className="text-2xl font-bold text-emerald-400">{operatingCount}</div>
         </div>
 
-        <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs text-[#9ca3af] mb-1">
+        <div className="surface-card surface-card-hover rounded-2xl p-4">
+          <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
             <span>Idle</span>
             <PauseCircle className="w-4 h-4 text-amber-400" />
           </div>
           <div className="text-2xl font-bold text-amber-400">{idleCount}</div>
         </div>
 
-        <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs text-[#9ca3af] mb-1">
+        <div className="surface-card surface-card-hover rounded-2xl p-4">
+          <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
             <span>Fault / Down</span>
             <AlertOctagon className="w-4 h-4 text-rose-400" />
           </div>
@@ -162,15 +162,15 @@ export default function Machines() {
       </div>
 
       {/* Filters & Search Bar */}
-      <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="surface-card surface-card-hover rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 text-[#9ca3af] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by machine ID, name, or line..."
-            className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-sm text-[#f3f4f6] placeholder-[#9ca3af] focus:outline-none focus:border-[#f97316]"
+            className="w-full pl-9 pr-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.07] text-sm text-slate-100 placeholder-[#9ca3af] focus:outline-none focus:border-[#f97316]"
           />
         </div>
 
@@ -183,7 +183,7 @@ export default function Machines() {
               className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                 statusFilter === status
                   ? 'bg-[#f97316] text-white border-[#f97316]'
-                  : 'bg-[#1a1e26] text-[#9ca3af] border-[#1f242d] hover:text-[#f3f4f6]'
+                  : 'bg-white/[0.04] text-slate-400 border-white/[0.07] hover:text-slate-100'
               }`}
             >
               {status}
@@ -194,7 +194,7 @@ export default function Machines() {
 
       {/* Machine Fleet Grid */}
       {filteredMachines.length === 0 ? (
-        <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-10 text-center text-sm text-[#9ca3af]">
+        <div className="surface-card surface-card-hover rounded-2xl p-10 text-center text-sm text-slate-400">
           No machines match your current filter or search query.
         </div>
       ) : (
@@ -208,28 +208,28 @@ export default function Machines() {
             return (
               <div
                 key={machine.id}
-                className="bg-[#14171d] border border-[#1f242d] rounded-xl p-5 flex flex-col justify-between gap-4 hover:border-[#2c3340] transition-colors"
+                className="surface-card surface-card-hover rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#2c3340] transition-colors"
               >
                 <div className="space-y-4">
                   {/* Card Header */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="px-2 py-0.5 rounded text-xs font-mono font-semibold bg-[#1a1e26] text-[#f97316] border border-[#1f242d]">
+                        <span className="px-2 py-0.5 rounded text-xs font-mono font-semibold bg-white/[0.04] text-[#f97316] border border-white/[0.07]">
                           {machine.id}
                         </span>
-                        <span className="text-xs text-[#9ca3af] truncate">
+                        <span className="text-xs text-slate-400 truncate">
                           {machine.line}
                         </span>
                       </div>
-                      <h3 className="text-base font-semibold text-[#f3f4f6] mt-1.5 truncate">
+                      <h3 className="text-base font-semibold text-slate-100 mt-1.5 truncate">
                         {machine.name}
                       </h3>
                     </div>
                     <span
                       className={`shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium border ${
                         STATUS_BADGE_CLASSES[machine.status] ||
-                        'text-[#9ca3af] bg-[#1a1e26] border-[#1f242d]'
+                        'text-slate-400 bg-white/[0.04] border-white/[0.07]'
                       }`}
                     >
                       {machine.status}
@@ -237,20 +237,20 @@ export default function Machines() {
                   </div>
 
                   {/* Operator & Cert Row */}
-                  <div className="flex items-center justify-between gap-2 bg-[#1a1e26] border border-[#1f242d] rounded-lg px-3 py-2">
+                  <div className="flex items-center justify-between gap-2 bg-white/[0.04] border border-white/[0.07] rounded-lg px-3 py-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <Users className="w-3.5 h-3.5 text-[#9ca3af] shrink-0" />
+                      <Users className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                       <span className="text-xs truncate">
                         {assignedWorkers.length === 0 ? (
-                          <span className="text-[#9ca3af]">Unassigned</span>
+                          <span className="text-slate-400">Unassigned</span>
                         ) : (
-                          <span className="text-[#f3f4f6]">
+                          <span className="text-slate-100">
                             {assignedWorkers.map((w) => w.name).join(', ')}
                           </span>
                         )}
                       </span>
                     </div>
-                    <span className="shrink-0 px-2 py-0.5 rounded text-[11px] font-medium bg-[#14171d] text-[#9ca3af] border border-[#1f242d]">
+                    <span className="shrink-0 px-2 py-0.5 rounded text-[11px] font-medium bg-[#0e1218] text-slate-400 border border-white/[0.07]">
                       {machine.requiredCert}
                     </span>
                   </div>
@@ -259,12 +259,12 @@ export default function Machines() {
                   <div className="space-y-3">
                     <div>
                       <div className="flex items-center justify-between text-xs mb-1.5">
-                        <span className="text-[#9ca3af]">Utilization</span>
-                        <span className="font-semibold text-[#f3f4f6]">
+                        <span className="text-slate-400">Utilization</span>
+                        <span className="font-semibold text-slate-100">
                           {machine.utilization}%
                         </span>
                       </div>
-                      <div className="w-full h-2 bg-[#1a1e26] rounded-full overflow-hidden">
+                      <div className="w-full h-2 bg-white/[0.04] rounded-full overflow-hidden">
                         <div
                           className="h-full bg-[#f97316] rounded-full transition-all duration-300"
                           style={{ width: `${machine.utilization}%` }}
@@ -273,11 +273,11 @@ export default function Machines() {
                     </div>
 
                     <div className="grid grid-cols-3 gap-2 pt-1">
-                      <div className="bg-[#1a1e26] border border-[#1f242d] rounded-lg p-2.5">
-                        <div className="text-[11px] text-[#9ca3af]">Temp</div>
+                      <div className="bg-white/[0.04] border border-white/[0.07] rounded-lg p-2.5">
+                        <div className="text-[11px] text-slate-400">Temp</div>
                         <div
                           className={`text-sm font-semibold mt-0.5 flex items-center gap-1 ${
-                            isHighTemp ? 'text-rose-400' : 'text-[#f3f4f6]'
+                            isHighTemp ? 'text-rose-400' : 'text-slate-100'
                           }`}
                         >
                           {isHighTemp && <Flame className="w-3.5 h-3.5 text-rose-400 shrink-0" />}
@@ -285,16 +285,16 @@ export default function Machines() {
                         </div>
                       </div>
 
-                      <div className="bg-[#1a1e26] border border-[#1f242d] rounded-lg p-2.5">
-                        <div className="text-[11px] text-[#9ca3af]">Health</div>
-                        <div className="text-sm font-semibold text-[#f3f4f6] mt-0.5">
+                      <div className="bg-white/[0.04] border border-white/[0.07] rounded-lg p-2.5">
+                        <div className="text-[11px] text-slate-400">Health</div>
+                        <div className="text-sm font-semibold text-slate-100 mt-0.5">
                           {machine.healthScore}%
                         </div>
                       </div>
 
-                      <div className="bg-[#1a1e26] border border-[#1f242d] rounded-lg p-2.5">
-                        <div className="text-[11px] text-[#9ca3af]">Downtime</div>
-                        <div className="text-sm font-semibold text-[#f3f4f6] mt-0.5">
+                      <div className="bg-white/[0.04] border border-white/[0.07] rounded-lg p-2.5">
+                        <div className="text-[11px] text-slate-400">Downtime</div>
+                        <div className="text-sm font-semibold text-slate-100 mt-0.5">
                           {machine.downtimeMinutes} min
                         </div>
                       </div>
@@ -303,7 +303,7 @@ export default function Machines() {
                 </div>
 
                 {/* Quick Status Controls + Drawer Trigger */}
-                <div className="space-y-2.5 pt-2 border-t border-[#1f242d]">
+                <div className="space-y-2.5 pt-2 border-t border-white/[0.07]">
                   <div className="grid grid-cols-3 gap-2">
                     {STATUS_ACTIONS.map((status) => {
                       const isActive = machine.status === status;
@@ -315,7 +315,7 @@ export default function Machines() {
                           className={`py-1.5 px-2 rounded-lg text-xs font-medium border transition-colors ${
                             isActive
                               ? ACTIVE_BUTTON_CLASSES[status]
-                              : 'bg-[#1a1e26] text-[#9ca3af] border-[#1f242d] hover:text-[#f3f4f6]'
+                              : 'bg-white/[0.04] text-slate-400 border-white/[0.07] hover:text-slate-100'
                           }`}
                         >
                           {status}
@@ -327,7 +327,7 @@ export default function Machines() {
                   <button
                     type="button"
                     onClick={() => setSelectedMachineId(machine.id)}
-                    className="w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-[#1a1e26] hover:bg-[#f97316] text-[#f3f4f6] border border-[#1f242d] hover:border-[#f97316] text-xs font-medium transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-white/[0.04] hover:bg-[#f97316] text-slate-100 border border-white/[0.07] hover:border-[#f97316] text-xs font-medium transition-colors"
                   >
                     <LineChartIcon className="w-3.5 h-3.5" />
                     Telemetry & Logs
@@ -346,12 +346,12 @@ export default function Machines() {
             className="fixed inset-0 bg-black/65"
             onClick={() => setSelectedMachineId(null)}
           />
-          <aside className="relative z-10 w-full max-w-xl bg-[#14171d] border-l border-[#1f242d] h-full overflow-y-auto p-6 space-y-6">
+          <aside className="relative z-10 w-full max-w-xl bg-[#0e1218] border-l border-white/[0.07] h-full overflow-y-auto p-6 space-y-6">
             {/* Drawer Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-[#1f242d] pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-white/[0.07] pb-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded text-xs font-mono font-semibold bg-[#1a1e26] text-[#f97316] border border-[#1f242d]">
+                  <span className="px-2 py-0.5 rounded text-xs font-mono font-semibold bg-white/[0.04] text-[#f97316] border border-white/[0.07]">
                     {selectedMachine.id}
                   </span>
                   <span
@@ -362,15 +362,15 @@ export default function Machines() {
                     {selectedMachine.status}
                   </span>
                 </div>
-                <h2 className="text-lg font-semibold text-[#f3f4f6] mt-2">
+                <h2 className="text-lg font-semibold text-slate-100 mt-2">
                   {selectedMachine.name}
                 </h2>
-                <p className="text-xs text-[#9ca3af]">{selectedMachine.line}</p>
+                <p className="text-xs text-slate-400">{selectedMachine.line}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedMachineId(null)}
-                className="p-1.5 rounded-lg text-[#9ca3af] hover:text-[#f3f4f6] hover:bg-[#1a1e26]"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/[0.04]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -378,7 +378,7 @@ export default function Machines() {
 
             {/* Quick Status Controls inside Drawer */}
             <div>
-              <h4 className="text-xs font-medium uppercase tracking-wider text-[#9ca3af] mb-2">
+              <h4 className="text-xs font-medium uppercase tracking-wider text-slate-400 mb-2">
                 Machine Control State
               </h4>
               <div className="grid grid-cols-3 gap-2">
@@ -392,7 +392,7 @@ export default function Machines() {
                       className={`py-2 px-3 rounded-lg text-xs font-medium border transition-colors ${
                         isActive
                           ? ACTIVE_BUTTON_CLASSES[status]
-                          : 'bg-[#1a1e26] text-[#9ca3af] border-[#1f242d] hover:text-[#f3f4f6]'
+                          : 'bg-white/[0.04] text-slate-400 border-white/[0.07] hover:text-slate-100'
                       }`}
                     >
                       {status}
@@ -403,13 +403,13 @@ export default function Machines() {
             </div>
 
             {/* Recharts Thermal & Utilization Trend */}
-            <div className="bg-[#0b0d10] border border-[#1f242d] rounded-xl p-4">
+            <div className="bg-[#07090d]/75 border border-white/[0.07] rounded-xl p-4">
               <div className="flex items-center justify-between mb-3">
                 <div>
-                  <h4 className="text-sm font-semibold text-[#f3f4f6]">
+                  <h4 className="text-sm font-semibold text-slate-100">
                     Thermal & Utilization Trend
                   </h4>
-                  <p className="text-xs text-[#9ca3af]">
+                  <p className="text-xs text-slate-400">
                     8-interval rolling telemetry (°C & %)
                   </p>
                 </div>
@@ -457,52 +457,52 @@ export default function Machines() {
 
             {/* Machine Specifications */}
             <div>
-              <h4 className="text-xs font-medium uppercase tracking-wider text-[#9ca3af] mb-2.5">
+              <h4 className="text-xs font-medium uppercase tracking-wider text-slate-400 mb-2.5">
                 Machine Specifications
               </h4>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                <div className="bg-[#1a1e26] border border-[#1f242d] rounded-lg p-3">
-                  <div className="flex items-center gap-1.5 text-xs text-[#9ca3af]">
+                <div className="bg-white/[0.04] border border-white/[0.07] rounded-lg p-3">
+                  <div className="flex items-center gap-1.5 text-xs text-slate-400">
                     <Clock className="w-3.5 h-3.5" />
                     Operating Hours
                   </div>
-                  <div className="text-sm font-semibold text-[#f3f4f6] mt-1">
+                  <div className="text-sm font-semibold text-slate-100 mt-1">
                     {selectedMachine.operatingHours.toLocaleString()} hrs
                   </div>
                 </div>
 
-                <div className="bg-[#1a1e26] border border-[#1f242d] rounded-lg p-3">
-                  <div className="flex items-center gap-1.5 text-xs text-[#9ca3af]">
+                <div className="bg-white/[0.04] border border-white/[0.07] rounded-lg p-3">
+                  <div className="flex items-center gap-1.5 text-xs text-slate-400">
                     <AlertOctagon className="w-3.5 h-3.5" />
                     Downtime
                   </div>
-                  <div className="text-sm font-semibold text-[#f3f4f6] mt-1">
+                  <div className="text-sm font-semibold text-slate-100 mt-1">
                     {selectedMachine.downtimeMinutes} min
                   </div>
                 </div>
 
-                <div className="bg-[#1a1e26] border border-[#1f242d] rounded-lg p-3">
-                  <div className="flex items-center gap-1.5 text-xs text-[#9ca3af]">
+                <div className="bg-white/[0.04] border border-white/[0.07] rounded-lg p-3">
+                  <div className="flex items-center gap-1.5 text-xs text-slate-400">
                     <Activity className="w-3.5 h-3.5" />
                     Health Score
                   </div>
-                  <div className="text-sm font-semibold text-[#f3f4f6] mt-1">
+                  <div className="text-sm font-semibold text-slate-100 mt-1">
                     {selectedMachine.healthScore}%
                   </div>
                 </div>
 
-                <div className="bg-[#1a1e26] border border-[#1f242d] rounded-lg p-3">
-                  <div className="flex items-center gap-1.5 text-xs text-[#9ca3af]">
+                <div className="bg-white/[0.04] border border-white/[0.07] rounded-lg p-3">
+                  <div className="flex items-center gap-1.5 text-xs text-slate-400">
                     <Wrench className="w-3.5 h-3.5" />
                     Last Serviced
                   </div>
-                  <div className="text-sm font-semibold text-[#f3f4f6] mt-1">
+                  <div className="text-sm font-semibold text-slate-100 mt-1">
                     {selectedMachine.lastServiced}
                   </div>
                 </div>
 
-                <div className="bg-[#1a1e26] border border-[#1f242d] rounded-lg p-3 col-span-2 sm:col-span-2">
-                  <div className="flex items-center gap-1.5 text-xs text-[#9ca3af]">
+                <div className="bg-white/[0.04] border border-white/[0.07] rounded-lg p-3 col-span-2 sm:col-span-2">
+                  <div className="flex items-center gap-1.5 text-xs text-slate-400">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     Required Certification
                   </div>
@@ -515,11 +515,11 @@ export default function Machines() {
 
             {/* Assigned Operators */}
             <div>
-              <h4 className="text-xs font-medium uppercase tracking-wider text-[#9ca3af] mb-2.5">
+              <h4 className="text-xs font-medium uppercase tracking-wider text-slate-400 mb-2.5">
                 Assigned Operators ({selectedOperators.length})
               </h4>
               {selectedOperators.length === 0 ? (
-                <div className="bg-[#1a1e26] border border-[#1f242d] rounded-lg p-3 text-xs text-[#9ca3af]">
+                <div className="bg-white/[0.04] border border-white/[0.07] rounded-lg p-3 text-xs text-slate-400">
                   No operators currently assigned to this machine.
                 </div>
               ) : (
@@ -527,15 +527,15 @@ export default function Machines() {
                   {selectedOperators.map((op) => (
                     <div
                       key={op.id}
-                      className="bg-[#1a1e26] border border-[#1f242d] rounded-lg px-3.5 py-2.5 flex items-center justify-between"
+                      className="bg-white/[0.04] border border-white/[0.07] rounded-lg px-3.5 py-2.5 flex items-center justify-between"
                     >
                       <div>
-                        <div className="text-sm font-medium text-[#f3f4f6]">{op.name}</div>
-                        <div className="text-xs text-[#9ca3af]">
+                        <div className="text-sm font-medium text-slate-100">{op.name}</div>
+                        <div className="text-xs text-slate-400">
                           {op.id} • {op.role} • {op.shift} Shift
                         </div>
                       </div>
-                      <span className="text-xs text-[#9ca3af]">{op.status}</span>
+                      <span className="text-xs text-slate-400">{op.status}</span>
                     </div>
                   ))}
                 </div>
@@ -544,11 +544,11 @@ export default function Machines() {
 
             {/* Maintenance Tasks for Machine */}
             <div>
-              <h4 className="text-xs font-medium uppercase tracking-wider text-[#9ca3af] mb-2.5">
+              <h4 className="text-xs font-medium uppercase tracking-wider text-slate-400 mb-2.5">
                 Maintenance Logs & Schedule ({selectedTasks.length})
               </h4>
               {selectedTasks.length === 0 ? (
-                <div className="bg-[#1a1e26] border border-[#1f242d] rounded-lg p-3 text-xs text-[#9ca3af]">
+                <div className="bg-white/[0.04] border border-white/[0.07] rounded-lg p-3 text-xs text-slate-400">
                   No scheduled maintenance tasks for {selectedMachine.id}.
                 </div>
               ) : (
@@ -556,13 +556,13 @@ export default function Machines() {
                   {selectedTasks.map((task) => (
                     <div
                       key={task.id}
-                      className="bg-[#1a1e26] border border-[#1f242d] rounded-lg px-3.5 py-2.5 flex items-start justify-between gap-3"
+                      className="bg-white/[0.04] border border-white/[0.07] rounded-lg px-3.5 py-2.5 flex items-start justify-between gap-3"
                     >
                       <div>
-                        <div className="text-sm font-medium text-[#f3f4f6]">
+                        <div className="text-sm font-medium text-slate-100">
                           {task.title}
                         </div>
-                        <div className="text-xs text-[#9ca3af] mt-0.5">
+                        <div className="text-xs text-slate-400 mt-0.5">
                           {task.id} • {task.type} • Due {task.dueDate}
                         </div>
                       </div>
@@ -570,12 +570,12 @@ export default function Machines() {
                         <span
                           className={`px-2 py-0.5 rounded text-xs font-medium border ${
                             PRIORITY_BADGE_CLASSES[task.priority] ||
-                            'text-[#9ca3af] bg-[#14171d] border-[#1f242d]'
+                            'text-slate-400 bg-[#0e1218] border-white/[0.07]'
                           }`}
                         >
                           {task.priority}
                         </span>
-                        <span className="text-[11px] text-[#9ca3af]">
+                        <span className="text-[11px] text-slate-400">
                           {task.completed ? 'Completed' : 'Pending'}
                         </span>
                       </div>

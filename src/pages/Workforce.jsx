@@ -113,36 +113,36 @@ export default function Workforce() {
       {/* Top Summary Strip + Action */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 flex-1">
-          <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4">
-            <div className="flex items-center justify-between text-xs text-[#9ca3af] mb-1">
+          <div className="surface-card surface-card-hover rounded-2xl p-4">
+            <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
               <span>Total Roster</span>
               <Users className="w-4 h-4 text-[#f97316]" />
             </div>
-            <div className="text-xl font-bold text-[#f3f4f6]">{totalRoster}</div>
+            <div className="text-xl font-bold text-slate-100">{totalRoster}</div>
           </div>
 
-          <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4">
-            <div className="flex items-center justify-between text-xs text-[#9ca3af] mb-1">
+          <div className="surface-card surface-card-hover rounded-2xl p-4">
+            <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
               <span>Active On-Shift</span>
               <UserCheck className="w-4 h-4 text-emerald-400" />
             </div>
-            <div className="text-xl font-bold text-[#f3f4f6]">{activeOnShift}</div>
+            <div className="text-xl font-bold text-slate-100">{activeOnShift}</div>
           </div>
 
-          <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4">
-            <div className="flex items-center justify-between text-xs text-[#9ca3af] mb-1">
+          <div className="surface-card surface-card-hover rounded-2xl p-4">
+            <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
               <span>Unassigned Active</span>
               <UserMinus className="w-4 h-4 text-amber-400" />
             </div>
-            <div className="text-xl font-bold text-[#f3f4f6]">{unassignedActive}</div>
+            <div className="text-xl font-bold text-slate-100">{unassignedActive}</div>
           </div>
 
-          <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4">
-            <div className="flex items-center justify-between text-xs text-[#9ca3af] mb-1">
+          <div className="surface-card surface-card-hover rounded-2xl p-4">
+            <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
               <span>Senior / Lead</span>
               <Award className="w-4 h-4 text-sky-400" />
             </div>
-            <div className="text-xl font-bold text-[#f3f4f6]">{seniorLeadCount}</div>
+            <div className="text-xl font-bold text-slate-100">{seniorLeadCount}</div>
           </div>
         </div>
 
@@ -157,20 +157,20 @@ export default function Workforce() {
       </div>
 
       {/* Search & Filter Bar */}
-      <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4 flex flex-col xl:flex-row xl:items-center gap-4">
+      <div className="surface-card surface-card-hover rounded-2xl p-4 flex flex-col xl:flex-row xl:items-center gap-4">
         <div className="relative flex-1 min-w-[220px]">
-          <Search className="w-4 h-4 text-[#9ca3af] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by name, ID, or role..."
-            className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-sm text-[#f3f4f6] placeholder-[#9ca3af] focus:outline-none focus:border-[#f97316]"
+            className="w-full pl-9 pr-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.07] text-sm text-slate-100 placeholder-[#9ca3af] focus:outline-none focus:border-[#f97316]"
           />
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs text-[#9ca3af] mr-1">Shift:</span>
+          <span className="text-xs text-slate-400 mr-1">Shift:</span>
           {SHIFT_OPTIONS.map((shift) => (
             <button
               key={shift}
@@ -179,7 +179,7 @@ export default function Workforce() {
               className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                 shiftFilter === shift
                   ? 'bg-[#f97316] text-white border-[#f97316]'
-                  : 'bg-[#1a1e26] text-[#9ca3af] border-[#1f242d] hover:text-[#f3f4f6]'
+                  : 'bg-white/[0.04] text-slate-400 border-white/[0.07] hover:text-slate-100'
               }`}
             >
               {shift}
@@ -188,7 +188,7 @@ export default function Workforce() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs text-[#9ca3af] mr-1">Status:</span>
+          <span className="text-xs text-slate-400 mr-1">Status:</span>
           {STATUS_OPTIONS.map((status) => (
             <button
               key={status}
@@ -197,7 +197,7 @@ export default function Workforce() {
               className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                 statusFilter === status
                   ? 'bg-[#f97316] text-white border-[#f97316]'
-                  : 'bg-[#1a1e26] text-[#9ca3af] border-[#1f242d] hover:text-[#f3f4f6]'
+                  : 'bg-white/[0.04] text-slate-400 border-white/[0.07] hover:text-slate-100'
               }`}
             >
               {status}
@@ -207,11 +207,11 @@ export default function Workforce() {
       </div>
 
       {/* Workforce Roster Table */}
-      <div className="bg-[#14171d] border border-[#1f242d] rounded-xl overflow-hidden">
+      <div className="surface-card surface-card-hover rounded-2xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#1f242d] text-xs uppercase tracking-wider text-[#9ca3af] bg-[#14171d]">
+              <tr className="border-b border-white/[0.07] text-xs uppercase tracking-wider text-slate-400 bg-[#0e1218]">
                 <th className="py-3.5 px-4 font-medium">Operator</th>
                 <th className="py-3.5 px-4 font-medium">Skill Level</th>
                 <th className="py-3.5 px-4 font-medium">Shift</th>
@@ -223,7 +223,7 @@ export default function Workforce() {
             <tbody className="divide-y divide-[#1f242d] text-sm">
               {filteredWorkers.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-10 text-center text-sm text-[#9ca3af]">
+                  <td colSpan={6} className="py-10 text-center text-sm text-slate-400">
                     No operators match the current search or filter criteria.
                   </td>
                 </tr>
@@ -239,11 +239,11 @@ export default function Workforce() {
                   return (
                     <tr
                       key={worker.id}
-                      className="hover:bg-[#1a1e26]/50 transition-colors align-top"
+                      className="hover:bg-white/[0.04]/50 transition-colors align-top"
                     >
                       <td className="py-3.5 px-4">
-                        <div className="font-medium text-[#f3f4f6]">{worker.name}</div>
-                        <div className="text-xs text-[#9ca3af] mt-0.5">
+                        <div className="font-medium text-slate-100">{worker.name}</div>
+                        <div className="text-xs text-slate-400 mt-0.5">
                           <span className="text-[#f97316] font-mono">{worker.id}</span> •{' '}
                           {worker.role}
                         </div>
@@ -260,7 +260,7 @@ export default function Workforce() {
                         </span>
                       </td>
 
-                      <td className="py-3.5 px-4 text-xs text-[#f3f4f6] whitespace-nowrap">
+                      <td className="py-3.5 px-4 text-xs text-slate-100 whitespace-nowrap">
                         {worker.shift}
                       </td>
 
@@ -280,7 +280,7 @@ export default function Workforce() {
                           {worker.certifications.map((cert) => (
                             <span
                               key={cert}
-                              className="px-2 py-0.5 rounded text-xs bg-[#1a1e26] text-[#f3f4f6] border border-[#1f242d]"
+                              className="px-2 py-0.5 rounded text-xs bg-white/[0.04] text-slate-100 border border-white/[0.07]"
                             >
                               {cert}
                             </span>
@@ -294,7 +294,7 @@ export default function Workforce() {
                           onChange={(e) =>
                             assignWorkerToMachine(worker.id, e.target.value || null)
                           }
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-xs text-[#f3f4f6] focus:outline-none focus:border-[#f97316]"
+                          className="w-full px-2.5 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-xs text-slate-100 focus:outline-none focus:border-[#f97316]"
                         >
                           <option value="">Unassigned (Floor Float)</option>
                           {machines.map((m) => {
@@ -328,15 +328,15 @@ export default function Workforce() {
       {/* Add Operator Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="bg-[#14171d] border border-[#1f242d] rounded-xl w-full max-w-lg p-6 space-y-5">
+          <div className="surface-card surface-card-hover rounded-2xl w-full max-w-lg p-6 space-y-5">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-semibold text-[#f3f4f6]">
+              <h3 className="text-base font-semibold text-slate-100">
                 Add New Operator
               </h3>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="p-1 rounded-lg text-[#9ca3af] hover:text-[#f3f4f6] hover:bg-[#1a1e26]"
+                className="p-1 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/[0.04]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -345,7 +345,7 @@ export default function Workforce() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#9ca3af] mb-1">
+                  <label className="block text-xs font-medium text-slate-400 mb-1">
                     Full Name *
                   </label>
                   <input
@@ -356,12 +356,12 @@ export default function Workforce() {
                       setFormData((prev) => ({ ...prev, name: e.target.value }))
                     }
                     placeholder="e.g. Siddharth Rao"
-                    className="w-full px-3 py-2 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-sm text-[#f3f4f6] placeholder-[#9ca3af] focus:outline-none focus:border-[#f97316]"
+                    className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.07] text-sm text-slate-100 placeholder-[#9ca3af] focus:outline-none focus:border-[#f97316]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#9ca3af] mb-1">
+                  <label className="block text-xs font-medium text-slate-400 mb-1">
                     Role *
                   </label>
                   <input
@@ -372,14 +372,14 @@ export default function Workforce() {
                       setFormData((prev) => ({ ...prev, role: e.target.value }))
                     }
                     placeholder="e.g. CNC Specialist"
-                    className="w-full px-3 py-2 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-sm text-[#f3f4f6] placeholder-[#9ca3af] focus:outline-none focus:border-[#f97316]"
+                    className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.07] text-sm text-slate-100 placeholder-[#9ca3af] focus:outline-none focus:border-[#f97316]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#9ca3af] mb-1">
+                  <label className="block text-xs font-medium text-slate-400 mb-1">
                     Skill Level
                   </label>
                   <select
@@ -387,7 +387,7 @@ export default function Workforce() {
                     onChange={(e) =>
                       setFormData((prev) => ({ ...prev, skillLevel: e.target.value }))
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-sm text-[#f3f4f6] focus:outline-none focus:border-[#f97316]"
+                    className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.07] text-sm text-slate-100 focus:outline-none focus:border-[#f97316]"
                   >
                     <option value="Junior">Junior</option>
                     <option value="Mid">Mid</option>
@@ -397,7 +397,7 @@ export default function Workforce() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#9ca3af] mb-1">
+                  <label className="block text-xs font-medium text-slate-400 mb-1">
                     Shift
                   </label>
                   <select
@@ -405,7 +405,7 @@ export default function Workforce() {
                     onChange={(e) =>
                       setFormData((prev) => ({ ...prev, shift: e.target.value }))
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-sm text-[#f3f4f6] focus:outline-none focus:border-[#f97316]"
+                    className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.07] text-sm text-slate-100 focus:outline-none focus:border-[#f97316]"
                   >
                     <option value="Morning">Morning</option>
                     <option value="Evening">Evening</option>
@@ -414,7 +414,7 @@ export default function Workforce() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#9ca3af] mb-1">
+                  <label className="block text-xs font-medium text-slate-400 mb-1">
                     Status
                   </label>
                   <select
@@ -422,7 +422,7 @@ export default function Workforce() {
                     onChange={(e) =>
                       setFormData((prev) => ({ ...prev, status: e.target.value }))
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-sm text-[#f3f4f6] focus:outline-none focus:border-[#f97316]"
+                    className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.07] text-sm text-slate-100 focus:outline-none focus:border-[#f97316]"
                   >
                     <option value="Active">Active</option>
                     <option value="On Break">On Break</option>
@@ -432,7 +432,7 @@ export default function Workforce() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#9ca3af] mb-2">
+                <label className="block text-xs font-medium text-slate-400 mb-2">
                   Certifications
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -446,7 +446,7 @@ export default function Workforce() {
                         className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
                           selected
                             ? 'bg-[#f97316]/15 text-[#f97316] border-[#f97316]/40'
-                            : 'bg-[#1a1e26] text-[#9ca3af] border-[#1f242d] hover:text-[#f3f4f6]'
+                            : 'bg-white/[0.04] text-slate-400 border-white/[0.07] hover:text-slate-100'
                         }`}
                       >
                         {selected && <Check className="w-3 h-3" />}
@@ -457,11 +457,11 @@ export default function Workforce() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-2 border-t border-[#1f242d]">
+              <div className="flex items-center justify-end gap-3 pt-2 border-t border-white/[0.07]">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-lg bg-[#1a1e26] hover:bg-[#1f242d] text-sm text-[#9ca3af] transition-colors"
+                  className="px-4 py-2 rounded-lg bg-white/[0.04] hover:bg-[#1f242d] text-sm text-slate-400 transition-colors"
                 >
                   Cancel
                 </button>

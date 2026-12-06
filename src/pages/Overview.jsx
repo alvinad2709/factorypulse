@@ -50,8 +50,8 @@ const FLEET_COLORS = {
 };
 
 const DARK_TOOLTIP_STYLE = {
-  backgroundColor: '#14171d',
-  borderColor: '#1f242d',
+  backgroundColor: '#0e1218',
+  borderColor: 'rgba(255,255,255,0.1)',
   borderRadius: '0.5rem',
   color: '#f3f4f6',
   fontSize: '12px',
@@ -59,7 +59,7 @@ const DARK_TOOLTIP_STYLE = {
 
 function StatusBadge({ label }) {
   const classes =
-    STATUS_BADGE_STYLES[label] || 'text-[#9ca3af] bg-[#1a1e26] border-[#1f242d]';
+    STATUS_BADGE_STYLES[label] || 'text-slate-400 bg-white/[0.04] border-white/[0.07]';
   return (
     <span
       className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium border ${classes}`}
@@ -89,7 +89,7 @@ function StatusCarouselTile({ icon: Icon, iconClassName, label, headerRight, ite
   const trackRef = useRef(null);
 
   return (
-    <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4 flex flex-col justify-between min-w-0 h-full">
+    <div className="surface-card surface-card-hover rounded-2xl p-4 flex flex-col justify-between min-w-0 h-full">
       <div className="flex items-center justify-between gap-2 mb-3 min-w-0">
         <div className="flex items-center gap-3 min-w-0">
           <div
@@ -97,7 +97,7 @@ function StatusCarouselTile({ icon: Icon, iconClassName, label, headerRight, ite
           >
             <Icon className="w-4 h-4" />
           </div>
-          <span className="text-xs font-medium text-[#9ca3af] truncate">{label}</span>
+          <span className="text-xs font-medium text-slate-400 truncate">{label}</span>
         </div>
         <div className="shrink-0">{headerRight}</div>
       </div>
@@ -109,7 +109,7 @@ function StatusCarouselTile({ icon: Icon, iconClassName, label, headerRight, ite
               type="button"
               aria-label="Previous item"
               onClick={() => scrollTrack(trackRef, -1)}
-              className="w-7 h-7 rounded-md bg-[#0b0d10]/80 hover:bg-[#1f242d] border border-[#1f242d] text-[#9ca3af] hover:text-[#f97316] flex items-center justify-center transition-colors"
+              className="w-7 h-7 rounded-md bg-[#07090d]/75/80 hover:bg-[#1f242d] border border-white/[0.07] text-slate-400 hover:text-[#f97316] flex items-center justify-center transition-colors"
             >
               <svg viewBox="0 0 10 10" className="w-2.5 h-2.5 fill-current">
                 <polygon points="7,1 2,5 7,9" />
@@ -123,7 +123,7 @@ function StatusCarouselTile({ icon: Icon, iconClassName, label, headerRight, ite
           className="flex-1 min-w-0 flex overflow-x-auto snap-x snap-mandatory gap-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {items.length === 0 ? (
-            <p className="text-xs text-[#9ca3af]">{emptyText}</p>
+            <p className="text-xs text-slate-400">{emptyText}</p>
           ) : (
             items.map((item) => (
               <div
@@ -139,7 +139,7 @@ function StatusCarouselTile({ icon: Icon, iconClassName, label, headerRight, ite
                   </p>
                   <div className="shrink-0">{item.badge}</div>
                 </div>
-                <p className="text-xs text-[#9ca3af] truncate mt-1">{item.subtitle}</p>
+                <p className="text-xs text-slate-400 truncate mt-1">{item.subtitle}</p>
               </div>
             ))
           )}
@@ -150,7 +150,7 @@ function StatusCarouselTile({ icon: Icon, iconClassName, label, headerRight, ite
             type="button"
             aria-label="Next item"
             onClick={() => scrollTrack(trackRef, 1)}
-            className="shrink-0 w-7 h-7 rounded-md bg-[#0b0d10]/80 hover:bg-[#1f242d] border border-[#1f242d] text-[#9ca3af] hover:text-[#f97316] flex items-center justify-center transition-colors"
+            className="shrink-0 w-7 h-7 rounded-md bg-[#07090d]/75/80 hover:bg-[#1f242d] border border-white/[0.07] text-slate-400 hover:text-[#f97316] flex items-center justify-center transition-colors"
           >
             <svg viewBox="0 0 10 10" className="w-2.5 h-2.5 fill-current">
               <polygon points="3,1 8,5 3,9" />
@@ -249,12 +249,12 @@ export default function Overview() {
   return (
     <div className="space-y-6">
       {currentUser?.role === 'worker' && (
-        <div className="bg-[#14171d] border border-[#1f242d] rounded-xl px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="surface-card surface-card-hover rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-3">
             <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
               My Assigned Station
             </span>
-            <span className="text-sm font-semibold text-[#f3f4f6]">
+            <span className="text-sm font-semibold text-slate-100">
               {assignedStation
                 ? `${assignedStation.id} — ${assignedStation.name} (${assignedStation.line})`
                 : 'Unassigned — Floor Float'}
@@ -266,24 +266,24 @@ export default function Overview() {
 
       {/* Row 1 — 4 Top KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-5">
+        <div className="surface-card surface-card-hover rounded-2xl p-5">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-medium uppercase tracking-wider text-[#9ca3af]">
+            <span className="text-xs font-medium uppercase tracking-wider text-slate-400">
               Fleet OEE / Utilization
             </span>
             <span className="p-2 rounded-lg bg-[#f97316]/10 text-[#f97316]">
               <Activity className="w-4 h-4" />
             </span>
           </div>
-          <div className="text-2xl font-bold text-[#f3f4f6]">{avgUtilization}%</div>
-          <p className="text-xs text-[#9ca3af] mt-1">
+          <div className="text-2xl font-bold text-slate-100">{avgUtilization}%</div>
+          <p className="text-xs text-slate-400 mt-1">
             Avg utilization across {machines.length} machines
           </p>
         </div>
 
-        <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-5">
+        <div className="surface-card surface-card-hover rounded-2xl p-5">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-medium uppercase tracking-wider text-[#9ca3af]">
+            <span className="text-xs font-medium uppercase tracking-wider text-slate-400">
               Active Machines
             </span>
             <span className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400">
@@ -291,19 +291,19 @@ export default function Overview() {
             </span>
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-2xl font-bold text-[#f3f4f6]">
+            <span className="text-2xl font-bold text-slate-100">
               {operatingCount} / {machines.length}
             </span>
             {faultCount > 0 && <StatusBadge label={`${faultCount} Fault`} />}
           </div>
-          <p className="text-xs text-[#9ca3af] mt-1">
+          <p className="text-xs text-slate-400 mt-1">
             {idleCount} idle • {faultCount} in fault
           </p>
         </div>
 
-        <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-5">
+        <div className="surface-card surface-card-hover rounded-2xl p-5">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-medium uppercase tracking-wider text-[#9ca3af]">
+            <span className="text-xs font-medium uppercase tracking-wider text-slate-400">
               Shift Production Output
             </span>
             <span className="p-2 rounded-lg bg-[#f97316]/10 text-[#f97316]">
@@ -311,14 +311,14 @@ export default function Overview() {
             </span>
           </div>
           <div className="flex items-baseline justify-between">
-            <span className="text-2xl font-bold text-[#f3f4f6]">
+            <span className="text-2xl font-bold text-slate-100">
               {totalCompleted.toLocaleString()}
             </span>
-            <span className="text-xs text-[#9ca3af]">
+            <span className="text-xs text-slate-400">
               / {totalTarget.toLocaleString()} units ({productionPct}%)
             </span>
           </div>
-          <div className="w-full h-2 bg-[#1a1e26] rounded-full overflow-hidden mt-3">
+          <div className="w-full h-2 bg-white/[0.04] rounded-full overflow-hidden mt-3">
             <div
               className="h-full bg-[#f97316] rounded-full transition-all duration-300"
               style={{ width: `${productionPct}%` }}
@@ -326,19 +326,19 @@ export default function Overview() {
           </div>
         </div>
 
-        <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-5">
+        <div className="surface-card surface-card-hover rounded-2xl p-5">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-medium uppercase tracking-wider text-[#9ca3af]">
+            <span className="text-xs font-medium uppercase tracking-wider text-slate-400">
               Workforce On-Shift
             </span>
             <span className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400">
               <Users className="w-4 h-4" />
             </span>
           </div>
-          <div className="text-2xl font-bold text-[#f3f4f6]">
+          <div className="text-2xl font-bold text-slate-100">
             {activeWorkers.length} / {workers.length}
           </div>
-          <p className="text-xs text-[#9ca3af] mt-1">
+          <p className="text-xs text-slate-400 mt-1">
             {unassignedActiveWorkers.length} unassigned active operator
             {unassignedActiveWorkers.length === 1 ? '' : 's'}
           </p>
@@ -352,7 +352,7 @@ export default function Overview() {
           iconClassName="bg-rose-500/10 text-rose-400"
           label="Primary Bottleneck"
           headerRight={
-            <span className="text-xs font-semibold text-[#f3f4f6]">
+            <span className="text-xs font-semibold text-slate-100">
               {bottleneckMachines.length}
             </span>
           }
@@ -408,7 +408,7 @@ export default function Overview() {
           iconClassName="bg-amber-500/10 text-amber-400"
           label="Next Maintenance Due"
           headerRight={
-            <span className="text-xs font-semibold text-[#f3f4f6]">
+            <span className="text-xs font-semibold text-slate-100">
               {pendingMaintenance.length}
             </span>
           }
@@ -428,7 +428,7 @@ export default function Overview() {
           headerRight={
             <span
               className={`text-xs font-semibold ${
-                unresolvedIncidents.length > 0 ? 'text-rose-400' : 'text-[#f3f4f6]'
+                unresolvedIncidents.length > 0 ? 'text-rose-400' : 'text-slate-100'
               }`}
             >
               {unresolvedIncidents.length}
@@ -448,7 +448,7 @@ export default function Overview() {
           iconClassName="bg-[#f97316]/10 text-[#f97316]"
           label="Active Production Orders"
           headerRight={
-            <span className="text-xs font-semibold text-[#f3f4f6]">
+            <span className="text-xs font-semibold text-slate-100">
               {activeProductionOrders.length}
             </span>
           }
@@ -472,7 +472,7 @@ export default function Overview() {
           iconClassName="bg-emerald-500/10 text-emerald-400"
           label="Unassigned Active Operators"
           headerRight={
-            <span className="text-xs font-semibold text-[#f3f4f6]">
+            <span className="text-xs font-semibold text-slate-100">
               {unassignedActiveWorkers.length}
             </span>
           }
@@ -481,7 +481,7 @@ export default function Overview() {
             key: w.id,
             title: `${w.name} (${w.id})`,
             badge: (
-              <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-[#1a1e26] text-[#f3f4f6] border border-[#1f242d]">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-white/[0.04] text-slate-100 border border-white/[0.07]">
                 {w.skillLevel} • {w.shift}
               </span>
             ),
@@ -492,13 +492,13 @@ export default function Overview() {
 
       {/* Row 3 — 2 Recharts Analytics Panels */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="lg:col-span-2 bg-[#14171d] border border-[#1f242d] rounded-xl p-5">
+        <div className="lg:col-span-2 surface-card surface-card-hover rounded-2xl p-5">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-sm font-semibold text-[#f3f4f6]">
+              <h3 className="text-sm font-semibold text-slate-100">
                 Production Orders: Target vs. Completed Units
               </h3>
-              <p className="text-xs text-[#9ca3af]">
+              <p className="text-xs text-slate-400">
                 Live batch progress across active manufacturing lines
               </p>
             </div>
@@ -521,12 +521,12 @@ export default function Overview() {
           </div>
         </div>
 
-        <div className="lg:col-span-1 bg-[#14171d] border border-[#1f242d] rounded-xl p-5 flex flex-col">
+        <div className="lg:col-span-1 surface-card surface-card-hover rounded-2xl p-5 flex flex-col">
           <div className="mb-2">
-            <h3 className="text-sm font-semibold text-[#f3f4f6]">
+            <h3 className="text-sm font-semibold text-slate-100">
               Machine Fleet Status
             </h3>
-            <p className="text-xs text-[#9ca3af]">
+            <p className="text-xs text-slate-400">
               Real-time operational state distribution
             </p>
           </div>
@@ -559,13 +559,13 @@ export default function Overview() {
       {/* Row 4 — Bottom Split Row */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Left: Live Alerts Feed */}
-        <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-5 flex flex-col">
+        <div className="surface-card surface-card-hover rounded-2xl p-5 flex flex-col">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <Bell className="w-4 h-4 text-[#f97316]" />
-              <h3 className="text-sm font-semibold text-[#f3f4f6]">Live Alerts Feed</h3>
+              <h3 className="text-sm font-semibold text-slate-100">Live Alerts Feed</h3>
             </div>
-            <span className="text-xs text-[#9ca3af]">
+            <span className="text-xs text-slate-400">
               {unacknowledgedAlerts.length} unacknowledged
             </span>
           </div>
@@ -573,8 +573,8 @@ export default function Overview() {
           {unacknowledgedAlerts.length === 0 ? (
             <div className="flex-1 flex flex-col items-center justify-center py-10 text-center">
               <CheckCircle2 className="w-8 h-8 text-emerald-400 mb-2" />
-              <p className="text-sm font-medium text-[#f3f4f6]">All alerts acknowledged</p>
-              <p className="text-xs text-[#9ca3af] mt-0.5">
+              <p className="text-sm font-medium text-slate-100">All alerts acknowledged</p>
+              <p className="text-xs text-slate-400 mt-0.5">
                 No pending anomalies on the factory floor.
               </p>
             </div>
@@ -583,22 +583,22 @@ export default function Overview() {
               {unacknowledgedAlerts.map((alert) => (
                 <div
                   key={alert.id}
-                  className="bg-[#1a1e26] border border-[#1f242d] rounded-lg p-3.5 flex items-start justify-between gap-3"
+                  className="bg-white/[0.04] border border-white/[0.07] rounded-lg p-3.5 flex items-start justify-between gap-3"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
                       <StatusBadge label={alert.severity} />
-                      <span className="text-xs text-[#9ca3af]">{alert.timestamp}</span>
+                      <span className="text-xs text-slate-400">{alert.timestamp}</span>
                     </div>
-                    <p className="text-sm font-medium text-[#f3f4f6] mt-1.5">
+                    <p className="text-sm font-medium text-slate-100 mt-1.5">
                       {alert.title}
                     </p>
-                    <p className="text-xs text-[#9ca3af] mt-0.5">{alert.message}</p>
+                    <p className="text-xs text-slate-400 mt-0.5">{alert.message}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => acknowledgeAlert(alert.id)}
-                    className="shrink-0 px-3 py-1.5 rounded-md text-xs font-medium bg-[#14171d] hover:bg-[#f97316] text-[#f3f4f6] border border-[#1f242d] hover:border-[#f97316] transition-colors"
+                    className="shrink-0 px-3 py-1.5 rounded-md text-xs font-medium bg-[#0e1218] hover:bg-[#f97316] text-slate-100 border border-white/[0.07] hover:border-[#f97316] transition-colors"
                   >
                     Acknowledge
                   </button>
@@ -609,18 +609,18 @@ export default function Overview() {
         </div>
 
         {/* Right: Live Machine Floor Monitor Table */}
-        <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-5">
+        <div className="surface-card surface-card-hover rounded-2xl p-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-semibold text-[#f3f4f6]">
+            <h3 className="text-sm font-semibold text-slate-100">
               Live Machine Floor Monitor
             </h3>
-            <span className="text-xs text-[#9ca3af]">{machines.length} units</span>
+            <span className="text-xs text-slate-400">{machines.length} units</span>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#1f242d] text-xs text-[#9ca3af]">
+                <tr className="border-b border-white/[0.07] text-xs text-slate-400">
                   <th className="pb-2.5 font-medium">Machine</th>
                   <th className="pb-2.5 font-medium">Line</th>
                   <th className="pb-2.5 font-medium">Operator</th>
@@ -630,19 +630,19 @@ export default function Overview() {
               </thead>
               <tbody className="divide-y divide-[#1f242d] text-xs">
                 {machines.map((machine) => (
-                  <tr key={machine.id} className="hover:bg-[#1a1e26]/60 transition-colors">
+                  <tr key={machine.id} className="hover:bg-white/[0.04]/60 transition-colors">
                     <td className="py-2.5 pr-3">
-                      <div className="font-medium text-[#f3f4f6]">{machine.id}</div>
-                      <div className="text-[#9ca3af] truncate max-w-[150px]">{machine.name}</div>
+                      <div className="font-medium text-slate-100">{machine.id}</div>
+                      <div className="text-slate-400 truncate max-w-[150px]">{machine.name}</div>
                     </td>
-                    <td className="py-2.5 pr-3 text-[#9ca3af] whitespace-nowrap">
+                    <td className="py-2.5 pr-3 text-slate-400 whitespace-nowrap">
                       {machine.line}
                     </td>
-                    <td className="py-2.5 pr-3 text-[#f3f4f6]">
+                    <td className="py-2.5 pr-3 text-slate-100">
                       {(() => {
                         const assigned = getAssignedOperators(machine.id);
                         if (assigned.length === 0) {
-                          return <span className="text-[#9ca3af]">Unassigned</span>;
+                          return <span className="text-slate-400">Unassigned</span>;
                         }
                         return assigned
                           .map((w) =>
@@ -658,7 +658,7 @@ export default function Overview() {
                             ? 'text-rose-400 font-semibold'
                             : machine.temperature >= 75
                               ? 'text-amber-400 font-medium'
-                              : 'text-[#f3f4f6]'
+                              : 'text-slate-100'
                         }
                       >
                         {machine.temperature}°C

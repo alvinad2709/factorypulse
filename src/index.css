@@ -1,6 +1,189 @@
 @import "tailwindcss";
 
-body {
-  background-color: #0b0d10;
-  color: #f3f4f6;
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #07090d;
+    color: #f1f5f9;
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Precision Industrial Grid Background */
+.bg-industrial-grid {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+}
+
+/* Subtle Card Surface with Top Edge Highlight */
+.surface-card {
+  background: linear-gradient(180deg, rgba(20, 25, 35, 0.9) 0%, rgba(13, 17, 24, 0.95) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+    0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+.surface-card-hover {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.surface-card-hover:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 16px 36px -12px rgba(0, 0, 0, 0.65);
+}
+
+/* =========================================================
+   LIGHT MODE OVERRIDES (html.light)
+   ========================================================= */
+html.light body {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+html.light .bg-industrial-grid {
+  background-color: #f1f5f9 !important;
+  background-image: 
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+}
+
+html.light .surface-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+    0 8px 24px -8px rgba(15, 23, 42, 0.08);
+}
+
+html.light .surface-card-hover:hover {
+  border-color: rgba(15, 23, 42, 0.18);
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 255, 255, 1),
+    0 14px 30px -10px rgba(15, 23, 42, 0.14);
+}
+
+/* Text visibility in light mode */
+html.light .text-white:not(.bg-gradient-to-r *):not(.bg-gradient-to-br *):not(.bg-orange-500):not(.bg-emerald-500) {
+  color: #0f172a;
+}
+html.light h1.text-white,
+html.light h2.text-white,
+html.light h3.text-white,
+html.light span.text-white:not(.bg-orange-500):not(.bg-emerald-500) {
+  color: #0f172a;
+}
+html.light .text-slate-100 { color: #0f172a; }
+html.light .text-slate-200 { color: #1e293b; }
+html.light .text-slate-300 { color: #334155; }
+html.light .text-slate-400 { color: #475569; }
+html.light .text-slate-500 { color: #64748b; }
+
+/* Surface & border overrides in light mode */
+html.light .bg-\[\#07090d\],
+html.light .bg-\[\#07090d\]\/70,
+html.light .bg-\[\#07090d\]\/75,
+html.light .bg-\[\#07090d\]\/80 {
+  background-color: #f1f5f9 !important;
+}
+html.light .bg-\[\#0b0e14\]\/80,
+html.light .bg-\[\#0b0e14\]\/95 {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+}
+html.light .bg-\[\#0e1218\] {
+  background-color: #ffffff !important;
+}
+html.light .bg-white\/\[0\.03\],
+html.light .bg-white\/\[0\.04\] {
+  background-color: rgba(15, 23, 42, 0.04) !important;
+}
+html.light .hover\:bg-white\/\[0\.04\]:hover,
+html.light .hover\:bg-white\/\[0\.06\]:hover,
+html.light .hover\:bg-white\/\[0\.07\]:hover,
+html.light .hover\:bg-white\/\[0\.08\]:hover {
+  background-color: rgba(15, 23, 42, 0.08) !important;
+}
+html.light .border-white\/\[0\.06\],
+html.light .border-white\/\[0\.07\],
+html.light .border-white\/\[0\.08\] {
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+/* Keep solid/gradient button text crisp white */
+html.light button.bg-gradient-to-r,
+html.light button.bg-gradient-to-r span,
+html.light div.bg-gradient-to-br svg {
+  color: #ffffff !important;
+}
+
+/* =========================================================
+   MYSTIQUE SCALE-FLIP TRANSITION
+   ========================================================= */
+@keyframes mystiqueScaleFlip {
+  0% {
+    opacity: 0;
+    transform: perspective(500px) rotateY(0deg) scale(0.8);
+  }
+  20% {
+    opacity: 0.92;
+    transform: perspective(500px) rotateY(75deg) scale(1.06);
+  }
+  50% {
+    opacity: 0.95;
+    transform: perspective(500px) rotateY(180deg) scale(1.03);
+  }
+  80% {
+    opacity: 0.7;
+    transform: perspective(500px) rotateY(255deg) scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(500px) rotateY(320deg) scale(0.8);
+  }
+}
+
+.mystique-scale {
+  animation: mystiqueScaleFlip 0.72s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  will-change: transform, opacity;
+  clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* Tabular Numbers for Telemetry */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }

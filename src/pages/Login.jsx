@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Factory, ShieldCheck, HardHat, Lock, AlertCircle, ArrowRight } from 'lucide-react';
+import { Factory, ShieldCheck, HardHat, Lock, AlertCircle, ArrowRight, Sun, Moon } from 'lucide-react';
 import { useFactory } from '../context/FactoryContext';
 
-export default function Login() {
+export default function Login({ theme = 'dark', onToggleTheme }) {
   const { workers, loginAsAdmin, loginAsWorker } = useFactory();
 
   const [activeRole, setActiveRole] = useState('admin');
@@ -43,34 +43,58 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0b0d10] text-[#f3f4f6] flex flex-col items-center justify-center p-6">
-      <div className="w-full max-w-md space-y-6">
+    <div className="min-h-screen bg-[#07090d] bg-industrial-grid text-slate-100 flex flex-col items-center justify-center p-6 relative overflow-hidden">
+      {onToggleTheme && (
+        <button
+          type="button"
+          onClick={onToggleTheme}
+          title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          aria-label="Toggle color theme"
+          className="fixed top-5 right-5 z-20 p-2.5 rounded-xl bg-white/[0.04] text-slate-300 hover:text-white hover:bg-white/[0.08] border border-white/[0.08] transition-colors backdrop-blur-md"
+        >
+          {theme === 'dark' ? (
+            <Sun className="w-4 h-4 text-amber-400" />
+          ) : (
+            <Moon className="w-4 h-4 text-slate-700" />
+          )}
+        </button>
+      )}
+      {/* Ambient background glows */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          className={`absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full blur-[140px] transition-colors duration-500 ${
+            activeRole === 'admin' ? 'bg-orange-500/10' : 'bg-emerald-500/10'
+          }`}
+        />
+      </div>
+
+      <div className="w-full max-w-md space-y-6 relative z-10">
         {/* Brand Header */}
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#f97316] shadow-lg shadow-[#f97316]/20">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 shadow-[0_0_30px_rgba(249,115,22,0.35)] ring-1 ring-white/20">
             <Factory className="w-7 h-7 text-white" />
           </div>
           <div>
-            <h1 className="text-3xl font-bold tracking-tight text-[#f3f4f6]">
-              Factory<span className="text-[#f97316]">Pulse</span>
+            <h1 className="text-3xl font-extrabold tracking-tight text-white">
+              Factory<span className="text-orange-400">Pulse</span>
             </h1>
-            <p className="text-sm text-[#9ca3af] mt-1">
+            <p className="text-sm text-slate-400 mt-1">
               Industrial Operations & Workforce Command
             </p>
           </div>
         </div>
 
         {/* Single Centered Card */}
-        <div className="max-w-md w-full bg-[#14171d] border border-[#1f242d] rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+        <div className="w-full surface-card rounded-2xl p-6 sm:p-8 space-y-6">
           {/* Role Switcher Toggle */}
-          <div className="bg-[#0b0d10] p-1 rounded-xl border border-[#1f242d] grid grid-cols-2 gap-1">
+          <div className="bg-[#07090d]/80 p-1 rounded-xl border border-white/[0.06] grid grid-cols-2 gap-1">
             <button
               type="button"
               onClick={() => handleRoleSwitch('admin')}
-              className={`flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold transition-colors ${
+              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs font-semibold transition-all duration-200 ${
                 activeRole === 'admin'
-                  ? 'bg-[#f97316] text-white'
-                  : 'text-[#9ca3af] hover:text-[#f3f4f6]'
+                  ? 'bg-gradient-to-r from-orange-500 to-amber-600 text-white shadow-[0_0_16px_rgba(249,115,22,0.3)]'
+                  : 'text-slate-400 hover:text-slate-200'
               }`}
             >
               <ShieldCheck className="w-4 h-4" />
@@ -79,10 +103,10 @@ export default function Login() {
             <button
               type="button"
               onClick={() => handleRoleSwitch('worker')}
-              className={`flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold transition-colors ${
+              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs font-semibold transition-all duration-200 ${
                 activeRole === 'worker'
-                  ? 'bg-[#10b981] text-white'
-                  : 'text-[#9ca3af] hover:text-[#f3f4f6]'
+                  ? 'bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-[0_0_16px_rgba(16,185,129,0.3)]'
+                  : 'text-slate-400 hover:text-slate-200'
               }`}
             >
               <HardHat className="w-4 h-4" />
@@ -91,15 +115,15 @@ export default function Login() {
           </div>
 
           {error && (
-            <div className="flex items-start gap-2.5 px-3.5 py-2.5 rounded-lg bg-red-600/20 border border-red-500/60 text-red-200 text-xs font-medium">
-              <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs font-medium">
+              <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-medium text-[#9ca3af] mb-1.5">
+              <label className="block text-xs font-medium text-slate-300 mb-1.5">
                 Username
               </label>
               <input
@@ -109,12 +133,12 @@ export default function Login() {
                 placeholder={
                   activeRole === 'admin' ? 'Enter admin username' : 'Enter worker username'
                 }
-                className="w-full px-3.5 py-2.5 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-sm text-[#f3f4f6] placeholder-[#9ca3af] focus:outline-none focus:border-[#f97316]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#07090d]/70 border border-white/[0.08] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-500/60 focus:ring-1 focus:ring-orange-500/30 transition-all"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#9ca3af] mb-1.5">
+              <label className="block text-xs font-medium text-slate-300 mb-1.5">
                 Password
               </label>
               <input
@@ -122,14 +146,14 @@ export default function Login() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter password"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-sm text-[#f3f4f6] placeholder-[#9ca3af] focus:outline-none focus:border-[#f97316]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#07090d]/70 border border-white/[0.08] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-500/60 focus:ring-1 focus:ring-orange-500/30 transition-all"
               />
             </div>
 
             {activeRole === 'admin' ? (
               <div>
-                <label className="flex items-center gap-1.5 text-xs font-medium text-[#9ca3af] mb-1.5">
-                  <Lock className="w-3.5 h-3.5 text-[#f97316]" />
+                <label className="flex items-center gap-1.5 text-xs font-medium text-slate-300 mb-1.5">
+                  <Lock className="w-3.5 h-3.5 text-orange-400" />
                   Admin Security Key
                 </label>
                 <input
@@ -137,24 +161,24 @@ export default function Login() {
                   value={securityKey}
                   onChange={(e) => setSecurityKey(e.target.value)}
                   placeholder="Enter admin security key"
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-sm text-[#f3f4f6] placeholder-[#9ca3af] focus:outline-none focus:border-[#f97316]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#07090d]/70 border border-white/[0.08] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-500/60 focus:ring-1 focus:ring-orange-500/30 transition-all font-mono"
                 />
-                <p className="text-[11px] text-[#9ca3af] mt-1.5">
+                <p className="text-[11px] text-slate-500 mt-1.5">
                   Restricted to authorized plant administrators
                 </p>
               </div>
             ) : (
               <div>
-                <label className="block text-xs font-medium text-[#9ca3af] mb-1.5">
+                <label className="block text-xs font-medium text-slate-300 mb-1.5">
                   Select Operator Profile / Role
                 </label>
                 <select
                   value={selectedWorkerId}
                   onChange={(e) => setSelectedWorkerId(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-xs text-[#f3f4f6] focus:outline-none focus:border-[#10b981]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#07090d]/70 border border-white/[0.08] text-xs text-white focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/30 transition-all"
                 >
                   {workers.map((w) => (
-                    <option key={w.id} value={w.id}>
+                    <option key={w.id} value={w.id} className="bg-[#0e1218]">
                       {w.name} ({w.id}) — {w.role}
                     </option>
                   ))}
@@ -164,10 +188,10 @@ export default function Login() {
 
             <button
               type="submit"
-              className={`w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-white text-sm font-semibold transition-colors mt-2 ${
+              className={`w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-white text-sm font-semibold transition-all duration-200 mt-2 ${
                 activeRole === 'admin'
-                  ? 'bg-[#f97316] hover:bg-[#ea580c]'
-                  : 'bg-[#10b981] hover:bg-emerald-500'
+                  ? 'bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-400 hover:to-amber-500 shadow-[0_0_24px_rgba(249,115,22,0.3)]'
+                  : 'bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 shadow-[0_0_24px_rgba(16,185,129,0.3)]'
               }`}
             >
               <span>

@@ -151,16 +151,16 @@ export default function MaintenanceSafety() {
     <div className="space-y-6">
       {/* Top Summary Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs text-[#9ca3af] mb-1">
+        <div className="surface-card surface-card-hover rounded-2xl p-4">
+          <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
             <span>Pending Maintenance</span>
             <Wrench className="w-4 h-4 text-[#f97316]" />
           </div>
-          <div className="text-2xl font-bold text-[#f3f4f6]">{pendingTasksCount}</div>
+          <div className="text-2xl font-bold text-slate-100">{pendingTasksCount}</div>
         </div>
 
-        <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs text-[#9ca3af] mb-1">
+        <div className="surface-card surface-card-hover rounded-2xl p-4">
+          <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
             <span>Completed Tasks</span>
             <CheckCircle2 className="w-4 h-4 text-emerald-400" />
           </div>
@@ -169,30 +169,30 @@ export default function MaintenanceSafety() {
           </div>
         </div>
 
-        <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs text-[#9ca3af] mb-1">
+        <div className="surface-card surface-card-hover rounded-2xl p-4">
+          <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
             <span>Open Safety Incidents</span>
             <ShieldAlert
               className={`w-4 h-4 ${
-                openIncidentsCount > 0 ? 'text-rose-400' : 'text-[#9ca3af]'
+                openIncidentsCount > 0 ? 'text-rose-400' : 'text-slate-400'
               }`}
             />
           </div>
           <div
             className={`text-2xl font-bold ${
-              openIncidentsCount > 0 ? 'text-rose-400' : 'text-[#f3f4f6]'
+              openIncidentsCount > 0 ? 'text-rose-400' : 'text-slate-100'
             }`}
           >
             {openIncidentsCount}
           </div>
         </div>
 
-        <div className="bg-[#14171d] border border-[#1f242d] rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs text-[#9ca3af] mb-1">
+        <div className="surface-card surface-card-hover rounded-2xl p-4">
+          <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
             <span>Resolved Incidents</span>
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
           </div>
-          <div className="text-2xl font-bold text-[#f3f4f6]">
+          <div className="text-2xl font-bold text-slate-100">
             {resolvedIncidentsCount}
           </div>
         </div>
@@ -201,13 +201,13 @@ export default function MaintenanceSafety() {
       {/* Main 2-Column Split Layout */}
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         {/* Left Column — Maintenance Schedule & Work Orders */}
-        <section className="bg-[#14171d] border border-[#1f242d] rounded-xl p-5 flex flex-col gap-4">
+        <section className="surface-card surface-card-hover rounded-2xl p-5 flex flex-col gap-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-base font-semibold text-[#f3f4f6]">
+              <h2 className="text-base font-semibold text-slate-100">
                 Maintenance Schedule & Work Orders
               </h2>
-              <p className="text-xs text-[#9ca3af]">
+              <p className="text-xs text-slate-400">
                 Preventive, predictive, and corrective fleet tasks
               </p>
             </div>
@@ -230,7 +230,7 @@ export default function MaintenanceSafety() {
                 className={`px-3 py-1 rounded-lg text-xs font-medium border transition-colors ${
                   taskFilter === f
                     ? 'bg-[#f97316] text-white border-[#f97316]'
-                    : 'bg-[#1a1e26] text-[#9ca3af] border-[#1f242d] hover:text-[#f3f4f6]'
+                    : 'bg-white/[0.04] text-slate-400 border-white/[0.07] hover:text-slate-100'
                 }`}
               >
                 {f}
@@ -240,7 +240,7 @@ export default function MaintenanceSafety() {
 
           <div className="space-y-3">
             {filteredTasks.length === 0 ? (
-              <div className="py-10 text-center text-sm text-[#9ca3af]">
+              <div className="py-10 text-center text-sm text-slate-400">
                 No maintenance tasks in this view.
               </div>
             ) : (
@@ -251,7 +251,7 @@ export default function MaintenanceSafety() {
                 return (
                   <div
                     key={task.id}
-                    className={`bg-[#1a1e26] border border-[#1f242d] rounded-lg p-4 flex items-start gap-3.5 ${
+                    className={`bg-white/[0.04] border border-white/[0.07] rounded-lg p-4 flex items-start gap-3.5 ${
                       isCriticalPending ? 'border-l-4 border-l-red-500' : ''
                     }`}
                   >
@@ -262,7 +262,7 @@ export default function MaintenanceSafety() {
                       className={`mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
                         completed
                           ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-400'
-                          : 'bg-[#14171d] border-[#2c3340] hover:border-[#f97316]'
+                          : 'bg-[#0e1218] border-[#2c3340] hover:border-[#f97316]'
                       }`}
                     >
                       {completed && <Check className="w-3.5 h-3.5" />}
@@ -275,7 +275,7 @@ export default function MaintenanceSafety() {
                             {task.id}
                           </span>
                           {task.type && (
-                            <span className="text-[11px] text-[#9ca3af]">
+                            <span className="text-[11px] text-slate-400">
                               • {task.type}
                             </span>
                           )}
@@ -286,14 +286,14 @@ export default function MaintenanceSafety() {
                       <p
                         className={`text-sm font-medium ${
                           completed
-                            ? 'text-[#9ca3af] line-through'
-                            : 'text-[#f3f4f6]'
+                            ? 'text-slate-400 line-through'
+                            : 'text-slate-100'
                         }`}
                       >
                         {task.title}
                       </p>
 
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#9ca3af]">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-400">
                         <span className="inline-flex items-center gap-1">
                           <Cpu className="w-3.5 h-3.5 text-[#f97316]" />
                           {task.machineId} — {getMachineName(task.machineId)}
@@ -318,13 +318,13 @@ export default function MaintenanceSafety() {
         </section>
 
         {/* Right Column — Safety & Compliance Incident Log */}
-        <section className="bg-[#14171d] border border-[#1f242d] rounded-xl p-5 flex flex-col gap-4">
+        <section className="surface-card surface-card-hover rounded-2xl p-5 flex flex-col gap-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-base font-semibold text-[#f3f4f6]">
+              <h2 className="text-base font-semibold text-slate-100">
                 Safety & Compliance Incident Log
               </h2>
-              <p className="text-xs text-[#9ca3af]">
+              <p className="text-xs text-slate-400">
                 Floor hazards, thermal breaches, and resolution tracking
               </p>
             </div>
@@ -347,7 +347,7 @@ export default function MaintenanceSafety() {
                 className={`px-3 py-1 rounded-lg text-xs font-medium border transition-colors ${
                   incidentFilter === f
                     ? 'bg-[#f97316] text-white border-[#f97316]'
-                    : 'bg-[#1a1e26] text-[#9ca3af] border-[#1f242d] hover:text-[#f3f4f6]'
+                    : 'bg-white/[0.04] text-slate-400 border-white/[0.07] hover:text-slate-100'
                 }`}
               >
                 {f}
@@ -357,7 +357,7 @@ export default function MaintenanceSafety() {
 
           <div className="space-y-3">
             {filteredIncidents.length === 0 ? (
-              <div className="py-10 text-center text-sm text-[#9ca3af]">
+              <div className="py-10 text-center text-sm text-slate-400">
                 No safety incidents in this view.
               </div>
             ) : (
@@ -366,7 +366,7 @@ export default function MaintenanceSafety() {
                 return (
                 <div
                   key={inc.id}
-                  className={`bg-[#1a1e26] border border-[#1f242d] rounded-lg p-4 space-y-2.5 ${
+                  className={`bg-white/[0.04] border border-white/[0.07] rounded-lg p-4 space-y-2.5 ${
                     isCriticalOpen ? 'border-l-4 border-l-red-500' : ''
                   }`}
                 >
@@ -377,7 +377,7 @@ export default function MaintenanceSafety() {
                       </span>
                       <SeverityBadge level={inc.severity} />
                       {inc.machineId && (
-                        <span className="px-2 py-0.5 rounded text-xs font-mono bg-[#14171d] text-[#f3f4f6] border border-[#1f242d]">
+                        <span className="px-2 py-0.5 rounded text-xs font-mono bg-[#0e1218] text-slate-100 border border-white/[0.07]">
                           {inc.machineId}
                         </span>
                       )}
@@ -394,10 +394,10 @@ export default function MaintenanceSafety() {
                     </span>
                   </div>
 
-                  <p className="text-sm text-[#f3f4f6]">{inc.description}</p>
+                  <p className="text-sm text-slate-100">{inc.description}</p>
 
                   <div className="flex items-center justify-between gap-3 pt-1 flex-wrap">
-                    <div className="flex items-center gap-3 text-xs text-[#9ca3af]">
+                    <div className="flex items-center gap-3 text-xs text-slate-400">
                       <span className="inline-flex items-center gap-1">
                         <MapPin className="w-3.5 h-3.5 text-[#f97316]" />
                         {inc.location}
@@ -410,14 +410,14 @@ export default function MaintenanceSafety() {
 
                     {!inc.resolved &&
                       (currentUser?.role === 'worker' ? (
-                        <span className="px-2.5 py-1 rounded-md bg-[#14171d] text-[11px] font-medium text-[#9ca3af] border border-[#1f242d]">
+                        <span className="px-2.5 py-1 rounded-md bg-[#0e1218] text-[11px] font-medium text-slate-400 border border-white/[0.07]">
                           Awaiting Admin Sign-off
                         </span>
                       ) : (
                         <button
                           type="button"
                           onClick={() => resolveSafetyIncident(inc.id)}
-                          className="px-3 py-1 rounded-md bg-[#14171d] hover:bg-emerald-500/20 text-xs font-medium text-emerald-400 border border-[#1f242d] hover:border-emerald-500/40 transition-colors"
+                          className="px-3 py-1 rounded-md bg-[#0e1218] hover:bg-emerald-500/20 text-xs font-medium text-emerald-400 border border-white/[0.07] hover:border-emerald-500/40 transition-colors"
                         >
                           Mark Resolved
                         </button>
@@ -434,15 +434,15 @@ export default function MaintenanceSafety() {
       {/* Schedule Maintenance Modal */}
       {isTaskModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="bg-[#14171d] border border-[#1f242d] rounded-xl w-full max-w-lg p-6 space-y-5">
+          <div className="surface-card surface-card-hover rounded-2xl w-full max-w-lg p-6 space-y-5">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-semibold text-[#f3f4f6]">
+              <h3 className="text-base font-semibold text-slate-100">
                 Schedule Maintenance Task
               </h3>
               <button
                 type="button"
                 onClick={() => setIsTaskModalOpen(false)}
-                className="p-1 rounded-lg text-[#9ca3af] hover:text-[#f3f4f6] hover:bg-[#1a1e26]"
+                className="p-1 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/[0.04]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -450,7 +450,7 @@ export default function MaintenanceSafety() {
 
             <form onSubmit={handleTaskSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-[#9ca3af] mb-1">
+                <label className="block text-xs font-medium text-slate-400 mb-1">
                   Task Title *
                 </label>
                 <input
@@ -461,13 +461,13 @@ export default function MaintenanceSafety() {
                     setTaskForm((prev) => ({ ...prev, title: e.target.value }))
                   }
                   placeholder="e.g. Coolant Pump Pressure Check"
-                  className="w-full px-3 py-2 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-sm text-[#f3f4f6] placeholder-[#9ca3af] focus:outline-none focus:border-[#f97316]"
+                  className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.07] text-sm text-slate-100 placeholder-[#9ca3af] focus:outline-none focus:border-[#f97316]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#9ca3af] mb-1">
+                  <label className="block text-xs font-medium text-slate-400 mb-1">
                     Machine
                   </label>
                   <select
@@ -475,7 +475,7 @@ export default function MaintenanceSafety() {
                     onChange={(e) =>
                       setTaskForm((prev) => ({ ...prev, machineId: e.target.value }))
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-sm text-[#f3f4f6] focus:outline-none focus:border-[#f97316]"
+                    className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.07] text-sm text-slate-100 focus:outline-none focus:border-[#f97316]"
                   >
                     {machines.map((m) => (
                       <option key={m.id} value={m.id}>
@@ -486,7 +486,7 @@ export default function MaintenanceSafety() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#9ca3af] mb-1">
+                  <label className="block text-xs font-medium text-slate-400 mb-1">
                     Priority
                   </label>
                   <select
@@ -494,7 +494,7 @@ export default function MaintenanceSafety() {
                     onChange={(e) =>
                       setTaskForm((prev) => ({ ...prev, priority: e.target.value }))
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-sm text-[#f3f4f6] focus:outline-none focus:border-[#f97316]"
+                    className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.07] text-sm text-slate-100 focus:outline-none focus:border-[#f97316]"
                   >
                     <option value="Critical">Critical</option>
                     <option value="High">High</option>
@@ -506,7 +506,7 @@ export default function MaintenanceSafety() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#9ca3af] mb-1">
+                  <label className="block text-xs font-medium text-slate-400 mb-1">
                     Due Window / Date
                   </label>
                   <input
@@ -515,12 +515,12 @@ export default function MaintenanceSafety() {
                     onChange={(e) =>
                       setTaskForm((prev) => ({ ...prev, dueDate: e.target.value }))
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-sm text-[#f3f4f6] focus:outline-none focus:border-[#f97316]"
+                    className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.07] text-sm text-slate-100 focus:outline-none focus:border-[#f97316]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#9ca3af] mb-1">
+                  <label className="block text-xs font-medium text-slate-400 mb-1">
                     Technician (Optional)
                   </label>
                   <select
@@ -528,7 +528,7 @@ export default function MaintenanceSafety() {
                     onChange={(e) =>
                       setTaskForm((prev) => ({ ...prev, technicianId: e.target.value }))
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-sm text-[#f3f4f6] focus:outline-none focus:border-[#f97316]"
+                    className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.07] text-sm text-slate-100 focus:outline-none focus:border-[#f97316]"
                   >
                     <option value="">Unassigned</option>
                     {workers.map((w) => (
@@ -540,11 +540,11 @@ export default function MaintenanceSafety() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-2 border-t border-[#1f242d]">
+              <div className="flex items-center justify-end gap-3 pt-2 border-t border-white/[0.07]">
                 <button
                   type="button"
                   onClick={() => setIsTaskModalOpen(false)}
-                  className="px-4 py-2 rounded-lg bg-[#1a1e26] hover:bg-[#1f242d] text-sm text-[#9ca3af] transition-colors"
+                  className="px-4 py-2 rounded-lg bg-white/[0.04] hover:bg-[#1f242d] text-sm text-slate-400 transition-colors"
                 >
                   Cancel
                 </button>
@@ -563,15 +563,15 @@ export default function MaintenanceSafety() {
       {/* Report Safety Incident Modal */}
       {isIncidentModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="bg-[#14171d] border border-[#1f242d] rounded-xl w-full max-w-lg p-6 space-y-5">
+          <div className="surface-card surface-card-hover rounded-2xl w-full max-w-lg p-6 space-y-5">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-semibold text-[#f3f4f6]">
+              <h3 className="text-base font-semibold text-slate-100">
                 Report Safety Incident
               </h3>
               <button
                 type="button"
                 onClick={() => setIsIncidentModalOpen(false)}
-                className="p-1 rounded-lg text-[#9ca3af] hover:text-[#f3f4f6] hover:bg-[#1a1e26]"
+                className="p-1 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/[0.04]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -580,7 +580,7 @@ export default function MaintenanceSafety() {
             <form onSubmit={handleIncidentSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#9ca3af] mb-1">
+                  <label className="block text-xs font-medium text-slate-400 mb-1">
                     Severity
                   </label>
                   <select
@@ -588,7 +588,7 @@ export default function MaintenanceSafety() {
                     onChange={(e) =>
                       setIncidentForm((prev) => ({ ...prev, severity: e.target.value }))
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-sm text-[#f3f4f6] focus:outline-none focus:border-[#f97316]"
+                    className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.07] text-sm text-slate-100 focus:outline-none focus:border-[#f97316]"
                   >
                     <option value="Critical">Critical</option>
                     <option value="Medium">Medium</option>
@@ -597,7 +597,7 @@ export default function MaintenanceSafety() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#9ca3af] mb-1">
+                  <label className="block text-xs font-medium text-slate-400 mb-1">
                     Related Machine (Optional)
                   </label>
                   <select
@@ -605,7 +605,7 @@ export default function MaintenanceSafety() {
                     onChange={(e) =>
                       setIncidentForm((prev) => ({ ...prev, machineId: e.target.value }))
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-sm text-[#f3f4f6] focus:outline-none focus:border-[#f97316]"
+                    className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.07] text-sm text-slate-100 focus:outline-none focus:border-[#f97316]"
                   >
                     <option value="">None / General Floor</option>
                     {machines.map((m) => (
@@ -618,7 +618,7 @@ export default function MaintenanceSafety() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#9ca3af] mb-1">
+                <label className="block text-xs font-medium text-slate-400 mb-1">
                   Location *
                 </label>
                 <input
@@ -629,12 +629,12 @@ export default function MaintenanceSafety() {
                     setIncidentForm((prev) => ({ ...prev, location: e.target.value }))
                   }
                   placeholder="e.g. Line A — Bay 1"
-                  className="w-full px-3 py-2 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-sm text-[#f3f4f6] placeholder-[#9ca3af] focus:outline-none focus:border-[#f97316]"
+                  className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.07] text-sm text-slate-100 placeholder-[#9ca3af] focus:outline-none focus:border-[#f97316]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#9ca3af] mb-1">
+                <label className="block text-xs font-medium text-slate-400 mb-1">
                   Description *
                 </label>
                 <textarea
@@ -648,15 +648,15 @@ export default function MaintenanceSafety() {
                     }))
                   }
                   placeholder="Describe the hazard, equipment involved, and immediate containment..."
-                  className="w-full px-3 py-2 rounded-lg bg-[#1a1e26] border border-[#1f242d] text-sm text-[#f3f4f6] placeholder-[#9ca3af] focus:outline-none focus:border-[#f97316]"
+                  className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.07] text-sm text-slate-100 placeholder-[#9ca3af] focus:outline-none focus:border-[#f97316]"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-2 border-t border-[#1f242d]">
+              <div className="flex items-center justify-end gap-3 pt-2 border-t border-white/[0.07]">
                 <button
                   type="button"
                   onClick={() => setIsIncidentModalOpen(false)}
-                  className="px-4 py-2 rounded-lg bg-[#1a1e26] hover:bg-[#1f242d] text-sm text-[#9ca3af] transition-colors"
+                  className="px-4 py-2 rounded-lg bg-white/[0.04] hover:bg-[#1f242d] text-sm text-slate-400 transition-colors"
                 >
                   Cancel
                 </button>
